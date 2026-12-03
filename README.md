@@ -44,10 +44,10 @@ The full non-claims are stated in the package docstring
   status alphabet. Promotion into a relation requires a non-empty human
   decision reference and links back to the original holding.
 - **Projects a posture only on request.** `project(state, declared_next_use)`
-  emits `-1 | 0 | +1` with non-compensatory invariants enforced in code and
-  driven only by relation records. The symbols `-1/0/+1` are interface
-  values, not the ontology: a projection always carries the state digest that
-  earned it and the reasons it holds.
+  emits `-1 | 0 | +1` using envelope presence, authored relations,
+  unclassified holdings, linked returns, and scoped decision events.
+  Each projection carries the state digest that earned it and the reasons
+  it holds.
 
 ## Use and verify
 
@@ -69,7 +69,7 @@ One dict per line report, field names by published convention:
 | `registry_digest` | 64-char lowercase hex |
 | `native_status` | bounded strict JSON, with state-wrapper headroom — stored verbatim, never interpreted |
 | `report_ref` | 64-char lowercase hex pointer to the complete native report |
-| `source_snapshot_refs` | list of non-blank strings; may be empty for a disclosure-reviewed synthetic export |
+| `source_snapshot_refs` | list of non-blank strings, possibly empty |
 | `scope_and_nonclaims` | non-empty list of non-blank strings |
 
 ## The projection's boundary
@@ -78,9 +78,10 @@ One dict per line report, field names by published convention:
 **interface values, not the ontology**. Enforced in code: an unresolved
 non-compensatory block forces `-1`; a protected absence forbids `+1`
 unconditionally — protection is not missing evidence to be mined; an unmet
-return forbids `+1` until the return condition is met or a referenced human
-decision event names the exact contract and exact declared use; an empty register is `-1` — nothing to witness is not
-permission. Every projection carries `state_ref` and `reasons`, and
+return linked by an authored `RETURN_DUE` relation forbids `+1` until verified
+completion or an applicable exact-contract, exact-use rescope; an empty
+register is `-1` — nothing to witness is not permission. Every projection
+carries `state_ref` and `reasons`, and
 `witness_hold_reasons` enumerates, structured, why a state holds at `0`.
 
 ## Layout
@@ -153,8 +154,8 @@ structural validation; typed failures are bookkeeping errors, not subject
 verdicts. Use wording is an auditable declaration; the code does not infer
 which constraints apply from free text.
 
-Package 0.4.0 keeps the register 2.0 canonical payloads and 1.0 envelope
-transport unchanged. Relation and return fields are admitted before replay:
+The current source edition uses register 2.0 canonical payloads and 1.0
+envelope transport. Relation and return fields are admitted before replay:
 malformed identities, false-valued remainders, and non-tuple alternatives
 remain inspectable in raw records but cannot receive a projection.
 

@@ -64,11 +64,11 @@ claim about internal consistency only.
 
 ## Why projection reads relations, not native_status
 
-The review proposes non-compensatory invariants over the lines' findings. The
-register enforces them — but driven ONLY by typed relation records, because
-the register must never parse a native vocabulary it does not own. If a
-line's finding should constrain the posture, a human (or the line's own
-tooling, upstream) registers that constraint as a relation. This is an
+The review proposes non-compensatory invariants over the lines' findings.
+An instrument's finding can constrain the posture through an authored
+relation. A person or the instrument's upstream tooling records that
+relation. Projection checks envelope presence, unclassified holdings,
+linked returns, and scoped decision events alongside relations. This is an
 adaptation of the review's proposal, recorded in
 [correspondence](correspondence.md).
 
