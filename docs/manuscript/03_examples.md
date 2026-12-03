@@ -21,11 +21,9 @@ return recoverability $1.0$, relation fidelity $1.0$, and the posture for
 treating the co-registration as a live subject record held at $0$ with both
 records named in the reasons.
 
-The held posture is the demonstration: real data, honest relations, and a
-register that declines to crown them. The holding is not permission — it is
-the same non-auto-category rule [@prop:no-auto-categories] states: an
-observation that fits no current category is held raw, and holding caps the
-projection at $0$.
+The reasons identify the authored incomparability and open return. The
+separate unclassified-holding rule also caps projection at $0$ when an
+observation has yet to be classified ([@prop:no-auto-categories]).
 
 The chain figure ([@fig:wr-chain]) retains the original four-export
 construction, derived independently from its stored historical subset;
@@ -48,14 +46,13 @@ Completing the contract lifts exactly the `return_due` hold and nothing
 else — the incomparability relation still holds the first chain at $0$ —
 and the same-subject state's own posture is also held at $0$, because the
 honest reading of the ledger's open question enters as an unresolved
-dependency. Three favorable readings and one open question is a held posture,
-not a crown; `tests/test_same_subject.py` measures every sentence of this
-paragraph.
+dependency. `tests/test_same_subject.py` checks the preserved native values
+and the two held projections.
 
 The return contract demonstrates the register's core discipline: a
-non-compensatory invariant ([@prop:non-compensatory]) means that one open
-question prevents the posture from reaching $+1$, regardless of how many
-favorable readings sit beside it. This is not a defect — it is the design.
+non-compensatory invariant ([@prop:non-compensatory]) lets the registrar's
+authored unresolved dependency cap the posture at $0$ regardless of how
+many other envelopes sit beside it.
 
 ## The 3×3 battery as evidence
 

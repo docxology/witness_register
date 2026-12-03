@@ -4,32 +4,26 @@ The three propositions below extend the formal core of [@sec:formalism].
 Each states a property of the running code; each is verified by the test
 named in the binding table that follows.
 
-::: {.proposition #prop:chain-verification-completeness title="Chain verification completeness"}
-When a witness chain is constructed from observed events by successive
-calls to `update_state` (see [@def:witness-state]), every event in the
-chain is verifiable against the register's evidential record: no event
-can enter a chain without a corresponding register entry, and
-`verify_chain` checks every state's digest ([@prop:append-only]),
-linkage (`prior_ref`), and record preservation for envelopes,
-relations, unclassified holdings, return contracts and decision events. It also
-checks stable register subject identity, real dates and actual event basis states. A state that
-dropped, reordered, or altered any prior record fails verification with
-a message naming the violation; verification never repairs.
+::: {.proposition #prop:chain-verification-completeness title="Verification of the supplied chain"}
+For a supplied witness chain (see [@def:witness-state]), `verify_chain`
+checks genesis, each state's digest ([@prop:append-only]), linkage
+(`prior_ref`), and record preservation for envelopes, relations,
+unclassified holdings, returns, and decision events. It also checks stable
+register subject identity, real dates, and basis states for new decisions.
+A dropped, reordered, or altered prior record yields a named violation.
+The result establishes internal consistency of the supplied records. Evidence
+of omitted events or a later tip requires a source outside that chain.
 :::
 
-::: {.proposition #prop:return-contract-constraint title="Return contract enforcement across chains"}
-When the same subject appears in multiple chains, the return-contract
-projection constrains the relationship between those chains. For a
-subject $S$ appearing in chains $A$ and $B$, the projection ([@def:projection])
-applies the same rules: any `RETURN_DUE` relation forbids $+1$ until the return condition is met or
-an exact-contract, exact-use decision event explicitly rescopes it. A
-contract recorded in one chain does not automatically bind another, but
-within a single state the projection respects every open return
-linked by a recorded `RETURN_DUE` relation, and meeting a contract requires a verified return
-record ([@prop:non-compensatory]) — a partial return with a non-empty
-remainder does not close the obligation until its linked remainder contract is verified. Return contracts are records
-of obligation, not promises of approval: the honest outcome of a return
-may be that the material stays held.
+::: {.proposition #prop:return-contract-constraint title="Return obligations in the supplied state"}
+Projection ([@def:projection]) applies the return rule to contracts linked
+by authored `RETURN_DUE` relations in the supplied state. For the same
+subject recorded in independent chains, each projection evaluates the
+state supplied for that chain. A linked open return forbids $+1$ until verified
+completion or an applicable exact-contract, exact-use rescope
+([@prop:non-compensatory]). A partial return leaves its obligation open
+until the linked remainder is verified. Other constraints can continue to
+hold the posture after completion.
 :::
 
 ::: {.proposition #prop:projection-determinism title="Projection determinism"}
@@ -62,8 +56,8 @@ The boundary column restates what each result does *not* claim.
 
 | Proposition | Statement essence | Verifying test | Boundary |
 | --- | --- | --- | --- |
-| [@prop:chain-verification-completeness] | every event in a chain is verifiable against the register's evidential record; verification never repairs | `tests/test_formalism_bindings.py::test_chain_verification_checks_every_state` | chain internal consistency, never truth of events |
-| [@prop:return-contract-constraint] | same-subject return contracts constrain the projection; partial returns do not close the obligation | `tests/test_formalism_bindings.py::test_return_contract_constrains_projection_across_chains` | records of obligation, never promises of approval |
+| [@prop:chain-verification-completeness] | past seals, links, and record prefixes agree in the supplied chain | `tests/test_formalism_bindings.py::test_chain_verification_checks_every_state` | internal consistency of supplied records |
+| [@prop:return-contract-constraint] | an open or partial return linked by `RETURN_DUE` holds projection | `tests/test_formalism_bindings.py::test_return_contract_constrains_projection_across_chains` | a linked obligation in the supplied state |
 | [@prop:projection-determinism] | identical state and use produce identical projection; deterministic code path | `tests/test_formalism_bindings.py::test_projection_is_deterministic_for_identical_inputs` | determinism of the code path, not truth of records |
 
 The table identifies behavioral evidence, not an independent correctness proof.

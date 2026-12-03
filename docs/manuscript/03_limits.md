@@ -2,16 +2,13 @@
 
 Stated plainly, in the set's tradition of writing the edge of the claim.
 
-**The tip is unbound.** An append-only chain guarantees that history inside
-it cannot be rewritten undetected — but nothing inside the chain can detect
-a discarded tip. A holder of the whole chain may present an earlier state as
-current. The register hands out the tip digest for external anchoring and
-solves nothing beyond that; until an anchor exists in a system the chain
-does not control, chain integrity is a claim about internal consistency
-only ([@prop:append-only]). Chain verification ([@prop:chain-verification-completeness])
-confirms every state links to its predecessor and every digest matches, but
-it verifies the presented segment — it cannot detect whether a newer state
-exists outside it.
+**The tip is unbound.** Chain verification checks the stored seals, links,
+and retained record prefixes of the supplied history
+([@prop:chain-verification-completeness]). An earlier genesis-to-tip prefix
+can still be internally consistent. Determining which history was previously
+witnessed or whether a later state exists requires evidence outside the
+supplied records. `seal_tip` provides the digest for external anchoring
+([@prop:append-only]).
 
 **Intake is a shape check.** A structurally perfect envelope can point at a
 fabricated report. The register's acceptance asserts published shape, never
@@ -83,10 +80,10 @@ record entered by one party with no genuine counterparty review. The
 register's projection applies categorical non-compensatory precedence; it cannot assess
 whether a relation was genuinely co-authored or whether the cited reference
 backing it is accurate. The non-compensatory rule ([@prop:non-compensatory])
-narrows the damage: a single block still forces $-1$, and no volume of
-agreement lifts it. But agreement inflation can manufacture a misleadingly
-supportive posture when no block exists — a risk the register cannot close
-without semantic and institutional authority it does not have.
+keeps an unresolved block at $-1$ and an active hold at $0$ or below.
+Adding `AGREES` records leaves the value unchanged and can still mislead a
+reader about genuine consensus. The register checks recorded constraints.
+Assessing the authorship and accuracy of a relation requires human review.
 
 **Dishonest declared next use.** The use is an auditable declaration attached
 to a global recorded-constraint posture. The implementation does not infer
@@ -103,18 +100,15 @@ this design. A witness register that certified truth would make these
 failure modes catastrophic, because a gamed posture would launder bad
 records into apparent endorsement. The register's design response is to
 refuse the certifying role entirely: a posture reports what the register
-contains and what the projection computed, so a gamed $+1$ overstates
-nothing but the presence of declared envelopes and the absence of recorded
-blocks. The attacks also stay inspectable rather than hidden — the stored
+contains and what the projection computed. A $+1$ reports envelope presence
+and the absence of active recorded constraints for the declared use. The stored
 envelopes, the relation records, the chain tip digest, and the declared
 next use are the very state a reviewer reads, so a reviewer who asks
 "does the report ref point at a real report?", "is this the latest tip?",
 "were these relations genuinely co-authored?", or "does this declared
-use honestly name what is being proposed?" is asking questions the
-register state itself exposes. The instrument narrows what gaming can
-counterfeit; it cannot remove the need for the human judgment those
-questions require, and it never converts any posture into a safety
-certification, an accreditation, or a permission.
+use honestly name what is being proposed?" is asking questions prompted
+by the records. Answering them requires human judgment and, where relevant,
+evidence outside the register.
 
 **Sealing and validation differ.** A correct digest can seal malformed
 bookkeeping. Public projection requires structural validation and raises typed

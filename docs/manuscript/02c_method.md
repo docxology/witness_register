@@ -30,8 +30,8 @@ Nothing is rejected silently: refusal returns typed issues naming every
 defect. A payload carrying `NaN` or `Infinity` is refused because a digest
 over text that is not JSON would seal a non-interchangeable value.
 
-Two states form a chain: a genesis state carries an empty `prior_ref`; every
-other state carries the digest of the state it extends. The update function
+A chain begins with a genesis state carrying an empty `prior_ref`. Every
+later state carries the digest of the state it extends. The update function
 re-derives the prior state's seal from its live content before extending it,
 so a record mutated after sealing — even a value buried inside an opaque
 `native_status` — raises rather than being carried forward. The chain is
@@ -46,12 +46,11 @@ observation, return due, cannot-compare, or agreement — and carries distinct
 support and resistance reference fields, so a conflict survives as two sides
 rather than a summary.
 
-An empty `human_decision_ref` is the honest value `NOT_RECORDED`, never a
-default verdict. Inputs that fit no current category are held raw, outside
-every alphabet, with a stated reason. Promotion into the relation vocabulary
-requires a non-empty human decision reference and yields a new relation that
-links back to the original holding, which stays in history verbatim
-([@prop:no-auto-categories]).
+An empty legacy `human_decision_ref` marks that field as `NOT_RECORDED`.
+Inputs that fit no current category are held raw, outside every alphabet,
+with a stated reason. Promotion requires a non-empty human reference,
+stored as `classification_decision_ref`. The new relation links back to the
+original holding, which stays in history verbatim ([@prop:no-auto-categories]).
 
 Return contracts are a special case: they record what must come back, from
 whom, under what trigger, and with what observable acceptance condition. A
@@ -61,12 +60,12 @@ verified part, the remainder keeping its trigger.
 ## Computing the projection
 
 On request, for one declared next use, the register projects `-1 | 0 | +1`.
-A blank use raises — no posture is issued without a declared use. The zone is
-computed from relation records only, in fixed precedence ([@def:projection]):
+A blank use raises. Projection checks the supplied state in fixed
+precedence ([@def:projection]):
 
 1. Any non-compensatory block without an applicable explicit resolution forces `-1`.
-2. An empty state is `-1`, because nothing to witness is not permission.
-3. Any hold — a protected absence, an outstanding return, an unresolved
+2. A state without envelopes yields `-1`.
+3. Any hold — a protected absence, an outstanding linked return, an unresolved
    tension, dependency, incomparability, or unreviewed observation, or an
    unreviewed unclassified holding — caps the value at `0`.
 4. `+1` is reachable only when at least one envelope exists and nothing
@@ -89,9 +88,9 @@ green grid is evidence that its case-level checks can fail
 
 Three first-pass self-measures — relation fidelity, return recoverability,
 and premature crowning rate — evaluate the register's own bookkeeping, never
-the truth of any report. They are computed from the live chain and are
-reported alongside the battery results; they carry no assertion about safety,
-correctness, or completeness.
+the truth of any report. The worked co-registration reports return
+recoverability and relation fidelity ([@sec:examples]). The measures cover
+the bookkeeping recorded in the evaluated states.
 
 ## Validation, interchange and review dates
 

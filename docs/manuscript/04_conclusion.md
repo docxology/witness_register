@@ -21,12 +21,12 @@ that co-registers without aggregation, and the non-compensatory invariants
 ([@prop:non-compensatory]) are enforced in code, not merely stated in prose. The method section
 ([@sec:method]) documents the construction, the formal core
 ([@sec:formalism]) states the register's properties as objects and rules,
-and three further propositions ([@sec:further-formalism]) establish that
-chain verification is complete ([@prop:chain-verification-completeness]),
-return contracts constrain the projection across chains
-([@prop:return-contract-constraint]), and projection is deterministic for
-identical inputs ([@prop:projection-determinism]) — each verified by the
-test named in its binding table row. The examples section
+and three further propositions ([@sec:further-formalism]) explain how
+verification checks the supplied chain ([@prop:chain-verification-completeness]),
+linked return contracts constrain projection within the supplied state
+([@prop:return-contract-constraint]), and identical inputs produce identical
+projections ([@prop:projection-determinism]). The binding table names the
+behavioral checks for each. The examples section
 ([@sec:examples]) exercises the register against real data.
 
 The 3×3 canonical witness battery ships as an executable test that every

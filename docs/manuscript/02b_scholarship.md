@@ -28,13 +28,10 @@ Stornetta's scheme includes distributed trust mechanisms — linking with
 other clients, publishing hash values in widely-witnessed media — to guard
 against a dishonest time-stamping service issuing backdated certificates
 that form an internally consistent but temporally false chain. The
-register's tip is unbound for precisely this reason: an append-only chain
-guarantees that history inside it cannot be rewritten undetected, but
-nothing inside the chain can detect a discarded tip. A holder of the whole
-chain may present an earlier state as current, and the chain itself cannot
-know. The limitation is stated rather than solved — see the limits section
-([@sec:limits]) — and `seal_tip` hands out the value such distributed
-infrastructure would anchor.
+register checks the supplied states against their stored seals and prior
+links. Establishing which internally consistent history was previously
+witnessed requires a trusted external reference. `seal_tip` supplies a
+digest for that external infrastructure ([@sec:limits]).
 
 The digest-over-canonical-content discipline itself belongs to the
 hash-authentication tradition Merkle formalized for signatures and trees
@@ -52,9 +49,10 @@ The tip-unbound limitation is not a defect of the register's design; it is
 the log-consistency problem that Certificate Transparency (CT) made
 explicit at infrastructure scale. CT's original specification [@rfc6962]
 built public append-only logs for X.509 certificates, and the current
-version [@rfc9162] refines the same architecture. A CT log is a Merkle
-tree hash chain that grows monotonically; monitors verify that the log is
-append-only, and auditors check that particular certificates appear. The
+version [@rfc9162] refines the same architecture. A CT log commits to an
+append-only sequence of entries with a Merkle tree. Consistency proofs
+connect tree heads, and inclusion proofs show that particular certificates
+appear in a tree. The
 critical insight — the one the register restates at a much smaller scale —
 is that a log can be internally consistent while presenting different views
 to different observers. A log operator who serves a truncated view to one
@@ -99,13 +97,10 @@ reasons it holds, and nothing more. The borrowing is confined to the
 *shape* of non-compensatory ordering; the theoretical apparatus that
 accompanies that shape in decision theory is set aside.
 
-The same point applies in the other direction. Fishburn's survey covers
-lexicographic orders over multidimensional attribute spaces; the
-register's precedence is a flat list of seven checks, not a hierarchy of
-attributes. The register does not implement a lexicographic decision rule
-in the formal sense — it implements a precedence list whose shape
-resembles one, and the resemblance is the reason for the citation. The
-formal claim is stated in the formalism section
+Fishburn's survey covers lexicographic orders over multidimensional
+attribute spaces. The register borrows the shape of precedence, applying a
+fixed order to recorded constraints for one declared use. The formal claim
+is stated in the formalism section
 ([@sec:formalism]): non-compensatory means non-compensatory, and
 [@prop:non-compensatory] is enforced in code rather than asserted in
 prose.
