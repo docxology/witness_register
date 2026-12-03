@@ -16,12 +16,12 @@ not judge.
 Intake is a shape check over the published `line.report-envelope/1.0`
 payload: schema string exact, line identity non-blank, review date a real
 ISO calendar date, registry digest and report pointer 64 lowercase hex,
-snapshot references non-blank strings, and a non-empty set of non-claims —
-an envelope without its instrument's boundary can quietly outgrow what the
-instrument was allowed to say. `native_status` may be any JSON-compatible
-value and is stored verbatim. Nothing is rejected silently: refusal returns
-typed issues naming every defect. Accepting an envelope asserts nothing
-about the truth of its report.
+snapshot references non-blank strings when present, and a non-empty list of
+non-claims. The register accepts bounded strict JSON for `native_status`,
+including headroom for the enclosing state, and preserves the accepted
+value. Refusal returns typed issues for the defects found. Accepting an
+envelope establishes its shape. A reader can return to the exporting line
+to verify the referenced report.
 
 ## Relations describe; they never replace
 
@@ -30,8 +30,9 @@ report pointers: non-compensatory block, unresolved dependency, protected
 absence, directional tension, unclassified observation, return due,
 cannot-compare, and agreement. A relation keeps its surfaces apart — support
 references and resistance references are distinct fields — so a conflict
-survives as two sides rather than a summary. An empty `human_decision_ref`
-means NOT_RECORDED, a first-class honest value, never a default verdict.
+survives as two sides rather than a summary. An empty legacy
+`human_decision_ref` marks that field as `NOT_RECORDED`. Separate decision
+events carry resolution or rescope claims.
 
 Inputs that fit no category are held raw, outside every alphabet, with a
 stated reason. Promotion into the relation vocabulary requires a non-empty
@@ -57,11 +58,12 @@ checks are themselves proven able to reject
 ## The posture that cannot travel alone
 
 On request, for one declared next use, the register projects `-1 | 0 | +1`.
-The invariants are non-compensatory and enforced in code, driven only by
-relation records: an unresolved block forces `-1`; a protected absence
-forbids `+1` unconditionally; an unmet return forbids `+1` until the return
-condition is met or an exact-contract, exact-use decision event rescopes it; an empty register
-is `-1`, because nothing to witness is not permission. The symbols are
+The code applies non-compensatory rules to envelope presence, authored
+relations, unclassified holdings, linked returns, and scoped decision
+events. An unresolved block forces `-1`, and a protected absence always
+forbids `+1`. An authored `RETURN_DUE` relation holds an unmet obligation
+until verified completion or an applicable exact-contract, exact-use
+rescope. A register with no envelopes yields `-1`. The symbols are
 interface values, not the ontology: every projection carries the digest of
 the state that earned it and the reasons it holds, and a held `0` is a
 structured enumeration, never a vague middle
