@@ -1,5 +1,7 @@
 # witness_register
 
+**Publication:** witness_register — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.24069488](https://doi.org/10.5281/zenodo.24069488) · [Cite this work](CITATION.cff)
+
 **The Shared Witness Register: co-registration without aggregation.**
 
 The register sits BESIDE the line set: independent instruments and their set
