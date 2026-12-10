@@ -6,12 +6,15 @@ The cover and figure plates are generated into `output/figures/`.
 
 ## Composition order
 
-The body composes in lexical filename order. Lettered inserts (e.g. `02a`, `02b`)
+The cover and three atlas plates open the PDF before the contents. The body composes in lexical filename order. Lettered inserts (e.g. `02a`, `02b`)
 follow their parent whole-number file.
 
 ## Files
 
 - [`config.yaml`](config.yaml) — paper metadata, authors, publication, and page geometry
+- [`00a_cohort.md`](00a_cohort.md) — the ten distinct native subjects
+- [`00b_relation.md`](00b_relation.md) — envelope and registrar records
+- [`00c_seals.md`](00c_seals.md) — the sealed chain and held posture
 - [`00_abstract.md`](00_abstract.md) — abstract
 - [`01_problem.md`](01_problem.md) — the problem: independent instruments, no shared register
 - [`02_design.md`](02_design.md) — the design: chain, projection, and battery
@@ -29,8 +32,9 @@ follow their parent whole-number file.
 ## Rendering
 
 Build the project figures, then follow the [pinned render and validation guide](../quickstart.md#render-the-manuscript).
-The figure builder derives the historical chain and battery plates from the
-package and committed fixture data. The current cohort and its evidence
-boundaries are described in the manuscript and the [release documentation](../publication.md).
+The figure builder replays the approved 0.6.0 cohort for the atlas and verifies
+both its published co-registration and its tip recorded in the release evidence.
+The body keeps the original worked chain and battery figures as historical
+demonstrations. [Release documentation](../publication.md)
 
 See [AGENTS.md](AGENTS.md) for manuscript editing rules.

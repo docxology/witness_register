@@ -5,7 +5,12 @@ paper:
   date: "2026-12-10"
   description: "A shared register beside the line set: append-only co-registration of report envelopes, typed cross-line relations, and a bounded posture that never erases the state."
   cover:
-    image: "../../output/figures/wr_cover.png"
+    image: "../../output/figures/wr_cover.svg"
+    alt: "Ten named public instrument channels arranged separately above the genesis and appended state seal prefixes."
+  frontmatter:
+    - "00a_cohort.md"
+    - "00b_relation.md"
+    - "00c_seals.md"
 
 authors:
   - name: "Daniel Ari Friedman"
