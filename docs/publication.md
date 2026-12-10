@@ -1,11 +1,11 @@
 # Publication and citation
 
-Source edition **0.6.0** accompanies the manuscript dated December 10, 2026.
+Source edition **0.6.1** accompanies the manuscript dated December 10, 2026.
 Cite the software by repository, version, and exact source revision. Its
 release, native qualification, render, and any deposit have separate evidence.
 
 > Friedman, D. A. (2026). *The Witness Register: Co-Registration Without
-> Aggregation* (source version 0.6.0) [Software source].
+> Aggregation* (source version 0.6.1) [Software source].
 > <https://github.com/docxology/witness_register>.
 
 Previously verified source archive: **0.4.0** /
@@ -19,7 +19,7 @@ not because current DOIs are permanently forbidden.
 Historical **0.1.1** / `10.5281/zenodo.22833511`
 ([archived record](https://zenodo.org/records/22833511)) remains a separate CFF
 reference. The live API observation on 2026-10-21 verified that older title and
-version; it does not identify 0.4.0 or this 0.6.0 source edition. Prior packets and fixtures
+version; it does not identify 0.4.0 or this 0.6.1 source edition. Prior packets and fixtures
 retain their original versions.
 
 `version.py`, `pyproject.toml`, `uv.lock`, `CITATION.cff`, `.zenodo.json`, manuscript
@@ -34,7 +34,9 @@ nor currentness. The [0.6.0 release evidence](releases/v0.6.0.md)
 records a distinct-subject cohort from ten public source snapshots, including
 the new tagged releases of Violet, Copper, and Iron. It records the public
 source and whole-payload review separately from the source references in the
-native envelopes. [Cohort authoring and custody](../data/envelopes/README.md)
+native envelopes. The [0.6.1 manuscript atlas](releases/v0.6.1.md) replays that
+approved cohort to present its subject roster, relations, and sealed chain.
+[Cohort authoring and custody](../data/envelopes/README.md)
 
 The historical [0.4.0 packet](releases/v0.4.0.md) describes seven public
 producers and a separately reviewed synthetic-only disclosure for the

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Cite source version 0.6.0 by repository and exact tag or revision. The Witness Register DOI references identify earlier archived editions."
+message: "Cite source version 0.6.1 by repository and exact tag or revision. The Witness Register DOI references identify earlier archived editions."
 type: software
 title: "The Witness Register: Co-Registration Without Aggregation"
-version: "0.6.0"
+version: "0.6.1"
 authors:
   - family-names: "Friedman"
     given-names: "Daniel Ari"

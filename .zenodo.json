@@ -12,7 +12,7 @@
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "keywords": [
     "co-registration",
     "append-only log",
@@ -124,5 +124,5 @@
       "scheme": "doi"
     }
   ],
-  "notes": "Source metadata for version 0.6.0. Cite this edition through its repository and exact revision. The verified 0.4.0 source ZIP DOI is 10.5281/zenodo.24069488. Historical 0.1.1 DOI 10.5281/zenodo.22833511 identifies a separate edition. Witness stands beside the ten instruments and Main, outside LINE_SET and the private omnibus. The current transport cohort uses ten public producer snapshots and separately reviewed synthetic envelopes. Any archive deposit requires separate authorization."
+  "notes": "Source metadata for version 0.6.1. The manuscript atlas replays the approved 0.6.0 transport cohort. Cite this edition through its repository and exact revision. The verified 0.4.0 source ZIP DOI is 10.5281/zenodo.24069488. Historical 0.1.1 DOI 10.5281/zenodo.22833511 identifies a separate edition. Witness stands beside the ten instruments and Main, outside LINE_SET and the private omnibus. The current transport cohort uses ten public producer snapshots and separately reviewed synthetic envelopes. Any archive deposit requires separate authorization."
 }
