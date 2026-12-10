@@ -76,9 +76,22 @@ EDITION_LINES = {
         "copper_line",
         "iron_line",
     },
+    "v0.6.0-public-instrument-release": {
+        "red_line",
+        "black_line",
+        "golden_line",
+        "white_line",
+        "silver_line",
+        "violet_line",
+        "blue_line",
+        "green_line",
+        "copper_line",
+        "iron_line",
+    },
 }
 EDITIONS = tuple(EDITION_LINES)
-CURRENT_EDITION = "v0.4.0-element-admission"
+HISTORICAL_ELEMENT_EDITION = "v0.4.0-element-admission"
+CURRENT_EDITION = "v0.6.0-public-instrument-release"
 
 
 def test_release_cohort_replays_every_declared_export():
@@ -265,15 +278,15 @@ def test_native_editions_preserve_distinct_subjects_and_open_correspondence(edit
     assert any("CANNOT_COMPARE" in r for r in generated["projection"]["reasons"])
 
 
-def test_current_edition_keeps_native_status_opaque_and_private_sources_outside():
-    directory = DIRECTORY.parent / CURRENT_EDITION
+def test_historical_element_edition_keeps_native_status_opaque_and_private_sources_outside():
+    directory = DIRECTORY.parent / HISTORICAL_ELEMENT_EDITION
     manifest = json.loads((directory / "manifest.json").read_text())
     generated = build_cohort(directory)
     stored = {
         envelope["line_id"]: envelope
         for envelope in generated["states"][-1]["payload"]["envelopes"]
     }
-    assert set(stored) == EDITION_LINES[CURRENT_EDITION]
+    assert set(stored) == EDITION_LINES[HISTORICAL_ELEMENT_EDITION]
     for entry in manifest["siblings"]:
         payload = json.loads((directory / entry["file"]).read_text())
         envelope = stored[payload["line_id"]]
@@ -292,6 +305,54 @@ def test_current_edition_keeps_native_status_opaque_and_private_sources_outside(
                 "export_recipe",
                 "source_path",
             }.intersection(entry)
+
+
+def test_current_edition_binds_public_source_and_preserves_native_fields():
+    directory = DIRECTORY.parent / CURRENT_EDITION
+    manifest = json.loads((directory / "manifest.json").read_text())
+    generated = build_cohort(directory)
+    stored = {
+        envelope["line_id"]: envelope
+        for envelope in generated["states"][-1]["payload"]["envelopes"]
+    }
+    assert set(stored) == EDITION_LINES[CURRENT_EDITION]
+    assert (
+        generated["projection"]["state_ref"] == generated["states"][-1]["state_digest"]
+    )
+    sources_with_references = set()
+    for entry in manifest["siblings"]:
+        payload = json.loads((directory / entry["file"]).read_text())
+        line_id = payload["line_id"]
+        envelope = stored[line_id]
+        assert canonical_json(envelope["native_status"]) == canonical_json(
+            payload["native_status"]
+        )
+        for field in ("report_ref", "scope_and_nonclaims", "source_snapshot_refs"):
+            assert envelope[field] == payload[field]
+        assert entry["report_ref"] == payload["report_ref"]
+        assert entry["snapshot_kind"] == "immutable-commit"
+        assert len(entry["commit"]) == len(entry["source_tree"]) == 40
+        assert len(entry["source_archive_sha256"]) == 64
+        assert entry["repository"] == f"docxology/{line_id}"
+        actual_source = "violet_line_public" if line_id == "violet_line" else line_id
+        assert entry["producer_repository"] == f"docxology/{actual_source}"
+        assert entry["source_url"].startswith(
+            f"https://github.com/docxology/{actual_source}/"
+        )
+        assert entry["source_url"].endswith("/" + entry["commit"])
+        assert entry["export_recipe"]
+        verified = entry["verified_source_references"]
+        assert [item["reference"] for item in verified] == payload[
+            "source_snapshot_refs"
+        ]
+        if verified:
+            sources_with_references.add(line_id)
+        for item in verified:
+            source_file = Path(item["source_relative_path"])
+            assert not source_file.is_absolute()
+            assert ".." not in source_file.parts
+            assert len(item["source_file_sha256"]) == 64
+    assert sources_with_references == {"blue_line", "green_line", "silver_line"}
 
 
 @pytest.mark.parametrize("document", ("manifest", "export"))

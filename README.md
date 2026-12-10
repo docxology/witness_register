@@ -106,11 +106,11 @@ Referenced by name and URL only — never by import, never by relative path:
 [golden_line](https://github.com/docxology/golden_line),
 [white_line](https://github.com/docxology/white_line),
 [silver_line](https://github.com/docxology/silver_line),
-[violet_line](https://github.com/docxology/violet_line) (private),
+[violet_line](https://github.com/docxology/violet_line_public),
 [blue_line](https://github.com/docxology/blue_line),
 [green_line](https://github.com/docxology/green_line),
-[copper_line](https://github.com/docxology/copper_line) (private),
-[iron_line](https://github.com/docxology/iron_line) (private),
+[copper_line](https://github.com/docxology/copper_line),
+[iron_line](https://github.com/docxology/iron_line),
 [line_set](https://github.com/docxology/line_set).
 
 ## License
@@ -129,18 +129,17 @@ envelopes without aggregation:
 - [Red Line](https://github.com/docxology/red_line) — the cognitive-security registry of self-assessments
 - [White Line](https://github.com/docxology/white_line) — the absence and omission ledger
 - [Silver Line](https://github.com/docxology/silver_line) — the memory-and-succession instrument
-- [Violet Line](https://github.com/docxology/violet_line) (private) — the consent ledger of affected parties
+- [Violet Line](https://github.com/docxology/violet_line_public) — the consent ledger of affected parties
 - [Blue Line](https://github.com/docxology/blue_line) — the stewardship instrument for maintained commitments
 - [Green Line](https://github.com/docxology/green_line) — the capacity-under-development instrument
-- [Copper Line](https://github.com/docxology/copper_line) (private) — dimensioned resource use, outstanding commitments, and bearer attribution; not fairness or permission
-- [Iron Line](https://github.com/docxology/iron_line) (private) — scenario-bound recorded recovery target comparisons; not future recovery or reliability certification
+- [Copper Line](https://github.com/docxology/copper_line) — dimensioned resource use, outstanding commitments, and bearer attribution; not fairness or permission
+- [Iron Line](https://github.com/docxology/iron_line) — scenario-bound recorded recovery target comparisons; not future recovery or reliability certification
 - [The Line Set](https://github.com/docxology/line_set) — the cross-line set reader holding instruments apart
 
-The private repository links identify works, not anonymous source access.
-Public Witness holds only separately disclosure-reviewed synthetic
-Copper, Iron, and Violet exports with empty `source_snapshot_refs`. Full
-native provenance, reports, replay receipts, source revisions, and private
-locators stay outside public Witness.
+The current cohort uses the public Violet, Copper, and Iron releases.
+Their exact synthetic envelopes have empty `source_snapshot_refs`. The
+cohort manifest binds their public source separately. The original Violet
+repository and its private custody stay outside the current provenance.
 
 ## Authority and migration
 
@@ -161,15 +160,14 @@ envelope transport. Relation and return fields are admitted before replay:
 malformed identities, false-valued remainders, and non-tuple alternatives
 remain inspectable in raw records but cannot receive a projection.
 
-The 0.4.0 transport edition in
-`data/envelopes/releases/v0.4.0-element-admission/` contains ten actual native
-envelopes, exact exported-byte hashes, and an authored two-state registration
-with held posture. Copper and Iron contribute disclosure-reviewed synthetic
-exports; Violet retains its exact previously approved synthetic 0.3.0 bytes,
-not a relabeled current-source export. All three private reference lists are
-empty. Historical examples and older eight-member editions retain their original
-bytes, subjects, dates, and independent membership. See the
-[cohort custody](data/envelopes/README.md) and [0.4.0 packet](docs/releases/v0.4.0.md).
+The [0.6.0 transport cohort](data/envelopes/releases/v0.6.0-public-instrument-release/README.md)
+holds ten exact native envelopes from public producer snapshots. Its
+two-state registration preserves the distinct subjects and holds posture at
+`0`. The [release evidence](docs/releases/v0.6.0.md) records source identities,
+the registrar decision, and the sealed tip.
+The [0.4.0 packet](docs/releases/v0.4.0.md) retains its earlier custody and
+Violet's original approved synthetic envelope. Older eight-member editions
+keep their exact bytes, subjects, dates, and independent membership.
 Neither transport version nor exported-byte custody proves native report
 correspondence, authenticity, freshness, or a shared subject. Native status
 stays opaque; additional envelopes cannot compensate for Red constraints,

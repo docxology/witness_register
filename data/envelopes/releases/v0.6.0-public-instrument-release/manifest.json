@@ -1,0 +1,229 @@
+{
+  "cohort_id": "witness-register-0.6.0-public-instrument-release",
+  "reviewed_on": "2026-12-10",
+  "declared_next_use": "inspect ten distinct synthetic native worked examples as envelope transport",
+  "classification_decision_ref": "https://github.com/docxology/witness_register/blob/v0.6.0/docs/releases/v0.6.0.md#registrar-decision",
+  "scope": "Authored synthetic worked examples of ten distinct native subjects for envelope transport.",
+  "siblings": [
+    {
+      "repository": "docxology/red_line",
+      "file": "red_line_worked.json",
+      "sha256": "4d970b72bf14b49e2d5935cb468b1e3e5429f8fded366b0475a501a2f61232c4",
+      "snapshot_kind": "immutable-commit",
+      "producer_repository": "docxology/red_line",
+      "producer_package_version": "0.5.2",
+      "commit": "415c0fb377dfd2c3513080786be8119d86be9f10",
+      "source_tree": "6ab78d7429ec8ba3518c638844dac0ca4f4d2b7a",
+      "source_url": "https://github.com/docxology/red_line/commit/415c0fb377dfd2c3513080786be8119d86be9f10",
+      "source_archive_sha256": "bca16209572dea5a6242028cb7f8860ed49f063a019ef099ba665eb9bc6768a2",
+      "wheel_sha256": "6323aa2fb6124bdf2f607e038e6278e6381c3381c253fbc4dd752a3874ddd1d4",
+      "report_ref": "deeeef332fdcfe80ccb5bcf48525917db54bfb0924f87f5356fe8649b8ce49bb",
+      "native_report_file_sha256": "deeeef332fdcfe80ccb5bcf48525917db54bfb0924f87f5356fe8649b8ce49bb",
+      "verified_source_references": [],
+      "export_recipe": "from red_line import review_engagement, finding_envelope, canonical_envelope, canonical_intake, replay_finding, envelope_contract_issues, envelope_finding_issues\nfrom red_line.analysis import canonical_battery, BATTERY_AS_OF\naction=canonical_battery()[-1].action\nfinding=review_engagement(action,reviewed_on=BATTERY_AS_OF)\nenvelope=finding_envelope(finding,subject_id=\"red-line-worked-non-compliant\")\nassert not replay_finding(finding,canonical_intake(action))\nassert not envelope_contract_issues(envelope)\nassert not envelope_finding_issues(envelope,finding)\nprint(canonical_envelope(envelope))"
+    },
+    {
+      "repository": "docxology/black_line",
+      "file": "black_line_worked.json",
+      "sha256": "514124a933953c8f3c1e02acee91172f992968a7764ae7d6653184e28fd7452b",
+      "snapshot_kind": "immutable-commit",
+      "producer_repository": "docxology/black_line",
+      "producer_package_version": "0.6.2",
+      "commit": "b43e4e799cd959ea43503bb2cab4ec9422cf582d",
+      "source_tree": "755d08d146b25a4d1bbc810fff129ea1629fe32e",
+      "source_url": "https://github.com/docxology/black_line/commit/b43e4e799cd959ea43503bb2cab4ec9422cf582d",
+      "source_archive_sha256": "8e3f071ca9856b4cfcc708fca293c2cde75dcdf175104d8bf9c4257f612e1d40",
+      "wheel_sha256": "56ccf78e3fc7a5cc9ce1c390410bfd15cc6b415cccffb974d53195505611bbe8",
+      "report_ref": "22876b212e1dbd654a56e3acdc7cf765906d2f14d96d5fb4e8050133a8e7e516",
+      "native_report_file_sha256": "22876b212e1dbd654a56e3acdc7cf765906d2f14d96d5fb4e8050133a8e7e516",
+      "verified_source_references": [],
+      "export_recipe": "from black_line import evaluation_record,assessment_envelope,canonical_envelope,replay_evaluation_record,envelope_matches_record\nfrom black_line.figures.scenarios import SURFACES_ATTEMPT,SURFACES_AS_OF,SURFACES_WINDOW\nrecord=evaluation_record(SURFACES_ATTEMPT,as_of=SURFACES_AS_OF,max_evidence_age_days=SURFACES_WINDOW,subject_id=\"black-line-worked-surfaces\")\nenvelope=assessment_envelope(record.assessment,subject_id=record.subject_id,source_snapshot_refs=record.source_snapshot_refs,strict=True)\nreplay_evaluation_record(record)\nassert envelope_matches_record(envelope,record)\nprint(canonical_envelope(envelope))"
+    },
+    {
+      "repository": "docxology/golden_line",
+      "file": "golden_line_worked.json",
+      "sha256": "92b6461c399a6a1c6a8c39e70e5a12ec89a703b25b7b51b0adaddff35d980fd0",
+      "snapshot_kind": "immutable-commit",
+      "producer_repository": "docxology/golden_line",
+      "producer_package_version": "0.7.0",
+      "commit": "09235bb2f2e8c92ca65ae975d9cb9a6ca5139dde",
+      "source_tree": "5d30a151df72ef535b327f0c9b45e663f8787c57",
+      "source_url": "https://github.com/docxology/golden_line/commit/09235bb2f2e8c92ca65ae975d9cb9a6ca5139dde",
+      "source_archive_sha256": "0155579131ef43f1811774a9369a41bfc1564142569a00d2097d6d0689761753",
+      "wheel_sha256": "4952ae643e264d5487bd43552c5694b2fad77145dca34d0c0bc800449c1d8bcc",
+      "report_ref": "36a46ea0fb0404de953e42a46efdd6602110391a7154e53ef68c3f281abb9a57",
+      "native_report_file_sha256": "36a46ea0fb0404de953e42a46efdd6602110391a7154e53ef68c3f281abb9a57",
+      "verified_source_references": [],
+      "export_recipe": "from golden_line import GOLDEN_ASPIRATIONS,HorizonEntry,progress_report,report_envelope,canonical_envelope,canonical_archive,decode_archive,validate_instrument_envelope\na,r=GOLDEN_ASPIRATIONS[0],GOLDEN_ASPIRATIONS[2]\nentries=[\"not an entry at all\",HorizonEntry(\"no-such-aspiration\",frozenset()),HorizonEntry(a.id,frozenset(a.markers)),HorizonEntry(a.id,frozenset()),HorizonEntry(r.id,counter_signals=frozenset(r.counter_signals))]\nreport=progress_report(entries,as_of=\"2026-07-29\")\nenvelope=report_envelope(report,subject_id=\"golden-line-worked-intake-case\")\nassert not validate_instrument_envelope(envelope)\ndecode_archive(canonical_archive(report),canonical_envelope(envelope))\nprint(canonical_envelope(envelope))"
+    },
+    {
+      "repository": "docxology/white_line",
+      "file": "white_line_worked.json",
+      "sha256": "991934406a4770790e2357c6412b961dfc3297862a4cf5b838fbc30983461114",
+      "snapshot_kind": "immutable-commit",
+      "producer_repository": "docxology/white_line",
+      "producer_package_version": "0.9.2",
+      "commit": "13057c5a3727fced525252a43753e77d2dbcdb74",
+      "source_tree": "407043f82876981b263bd2b716a87b940213a475",
+      "source_url": "https://github.com/docxology/white_line/commit/13057c5a3727fced525252a43753e77d2dbcdb74",
+      "source_archive_sha256": "7d887d77a7423c668ec9eae0f0d6a81a5de7f7181e071c7fe3a6bdd081e1449d",
+      "wheel_sha256": "acecb517aa97cf85ac2d2a011ac1b177bd8fc234d5d61bd2ead22768429adde5",
+      "report_ref": "579745442ae18355b1ae380a879fa54bbe2c0c2c44839a86fa8dd3ed6d23c3f1",
+      "native_report_file_sha256": "579745442ae18355b1ae380a879fa54bbe2c0c2c44839a86fa8dd3ed6d23c3f1",
+      "verified_source_references": [],
+      "export_recipe": "from white_line import worked_report,report_envelope,canonical_envelope,envelope_matches_report\nreport=worked_report()\nenvelope=report_envelope(report,subject_id=\"white-line-worked-example\")\nassert envelope_matches_report(envelope,report)\nprint(canonical_envelope(envelope))"
+    },
+    {
+      "repository": "docxology/silver_line",
+      "file": "silver_line_worked.json",
+      "sha256": "00fdf3beb412787d13ad71f15053de5dda21080cb380ec8f2efad5096036a9dc",
+      "snapshot_kind": "immutable-commit",
+      "producer_repository": "docxology/silver_line",
+      "producer_package_version": "0.5.0",
+      "commit": "a23a0e8d2a6ffbaf67489006d228cb9a0c0750bf",
+      "source_tree": "f21dd43f5a79a296785d66816b4168e4046fcc6d",
+      "source_url": "https://github.com/docxology/silver_line/commit/a23a0e8d2a6ffbaf67489006d228cb9a0c0750bf",
+      "source_archive_sha256": "c1fe23bd4b06a0a668fa6b0e543ca23bb9c91207df64e0c8352912568adbd674",
+      "wheel_sha256": "68aa6b1cbcabc555309284e788519f2cd0de3d0af500ea2a6a84fc041aabc31b",
+      "report_ref": "44df411e008c53c6257def25a3e2869ab0d2788fc712aa8027aa17952b1ae760",
+      "native_report_file_sha256": "44df411e008c53c6257def25a3e2869ab0d2788fc712aa8027aa17952b1ae760",
+      "verified_source_references": [
+        {
+          "reference": "sha256:3c03a0d618e36980d9d32c887cca99cfb439ba0ad294d30f5fafc0b388f16a8a:data/snapshots/3c03a0d618e36980d9d32c887cca99cfb439ba0ad294d30f5fafc0b388f16a8a.json",
+          "source_file_sha256": "3c03a0d618e36980d9d32c887cca99cfb439ba0ad294d30f5fafc0b388f16a8a",
+          "source_relative_path": "data/snapshots/3c03a0d618e36980d9d32c887cca99cfb439ba0ad294d30f5fafc0b388f16a8a.json"
+        },
+        {
+          "reference": "sha256:bb468723cce89aacc12205c9fe07af3887af2c48a0bf589e194068ee74166588:data/snapshots/bb468723cce89aacc12205c9fe07af3887af2c48a0bf589e194068ee74166588.json",
+          "source_file_sha256": "bb468723cce89aacc12205c9fe07af3887af2c48a0bf589e194068ee74166588",
+          "source_relative_path": "data/snapshots/bb468723cce89aacc12205c9fe07af3887af2c48a0bf589e194068ee74166588.json"
+        },
+        {
+          "reference": "sha256:ce808709c7db5a60a7e6b06dac30d1a1326dff3c1973b44b5d36dd28a1e15c31:data/snapshots/ce808709c7db5a60a7e6b06dac30d1a1326dff3c1973b44b5d36dd28a1e15c31.json",
+          "source_file_sha256": "ce808709c7db5a60a7e6b06dac30d1a1326dff3c1973b44b5d36dd28a1e15c31",
+          "source_relative_path": "data/snapshots/ce808709c7db5a60a7e6b06dac30d1a1326dff3c1973b44b5d36dd28a1e15c31.json"
+        },
+        {
+          "reference": "sha256:ea1f5fe8e823619fae7fd65c5c4ab36f07c5ee4219d4505d3cc1023e268a1c0d:data/snapshots/ea1f5fe8e823619fae7fd65c5c4ab36f07c5ee4219d4505d3cc1023e268a1c0d.json",
+          "source_file_sha256": "ea1f5fe8e823619fae7fd65c5c4ab36f07c5ee4219d4505d3cc1023e268a1c0d",
+          "source_relative_path": "data/snapshots/ea1f5fe8e823619fae7fd65c5c4ab36f07c5ee4219d4505d3cc1023e268a1c0d.json"
+        }
+      ],
+      "export_recipe": "import json\nfrom pathlib import Path\nfrom silver_line.artifacts import artifact_payloads\nenvelope,native_files=artifact_payloads(json.loads(Path(\"data/fixtures/silver_line_worked.json\").read_text(encoding=\"utf-8\")))\nprint(json.dumps(envelope,indent=2,sort_keys=True))"
+    },
+    {
+      "repository": "docxology/violet_line",
+      "file": "violet_line_worked.json",
+      "sha256": "45be07e831384cafab2b477ba62250ea999e0ab913b2193783ec7d43767f4684",
+      "snapshot_kind": "immutable-commit",
+      "producer_repository": "docxology/violet_line_public",
+      "producer_package_version": "0.5.0",
+      "commit": "2fe265d7caf51ff49f759b4c46bd02c24d35d403",
+      "source_tree": "e45709f74a2493bd41a65e77ae2c52ddc8bef182",
+      "source_url": "https://github.com/docxology/violet_line_public/tree/2fe265d7caf51ff49f759b4c46bd02c24d35d403",
+      "tag": "v0.5.0",
+      "release_url": "https://github.com/docxology/violet_line_public/releases/tag/v0.5.0",
+      "version_doi": "10.5281/zenodo.25069476",
+      "fixture_sha256": "43113f923561c1bb4aaccee415213a2c628fb37818875a35058731bf6b8a67de",
+      "source_archive_sha256": "353199c7eb4a99fdf5f8939b97bcd8ef8f39148e8ecf0a97218465050d31f316",
+      "wheel_sha256": "dae14e40b41a57fc4daa6080409bbea5488bb8aba3669d313e72ac5759aac665",
+      "report_ref": "911693774f934d714472fbe03d462eb00e3e00e9ada145677d28274d96b87358",
+      "native_report_file_sha256": "911693774f934d714472fbe03d462eb00e3e00e9ada145677d28274d96b87358",
+      "verified_source_references": [],
+      "export_recipe": "violet-line envelope affected-parties.json --as-of 2026-10-20 --subject synthetic-quotation-review"
+    },
+    {
+      "repository": "docxology/blue_line",
+      "file": "blue_line_worked.json",
+      "sha256": "b35ef870891a20ee98e452d906fb9cf00c32b5bf63962141d72f58b1698189f8",
+      "snapshot_kind": "immutable-commit",
+      "producer_repository": "docxology/blue_line",
+      "producer_package_version": "0.3.2",
+      "commit": "0b4b51bfaf32edc68eeb69e754383e29eb442479",
+      "source_tree": "74dbfa834a67bbbdf1ddcdf0c9b658ea716c19d2",
+      "source_url": "https://github.com/docxology/blue_line/commit/0b4b51bfaf32edc68eeb69e754383e29eb442479",
+      "source_archive_sha256": "f143468f7a39d34d6bc3f243d91f58052f768fa84c15581bd69e72f1d4c12707",
+      "wheel_sha256": "769c4e2ecb338912fb7c7328959eade86aa7992a936b3ba68a109f3eb961440f",
+      "report_ref": "da92cd9e53ff0b77f17ef5c32e3cf26c768a82f7f0e3a098abadf5c77ffeb709",
+      "native_report_file_sha256": "da92cd9e53ff0b77f17ef5c32e3cf26c768a82f7f0e3a098abadf5c77ffeb709",
+      "verified_source_references": [
+        {
+          "reference": "context: data/example_contexts.json",
+          "source_file_sha256": "29b2b11b17df3b30dfbf9feed8606eddcc03524c662a0fb6107109b114916731",
+          "source_relative_path": "data/example_contexts.json"
+        },
+        {
+          "reference": "data: data/declared_files/blue_line_worked.json",
+          "source_file_sha256": "eed9415c4f697e99169ea0c90b30e435175990ef1c8e1009ee612b8801f03abc",
+          "source_relative_path": "data/declared_files/blue_line_worked.json"
+        }
+      ],
+      "export_recipe": "import json\nfrom pathlib import Path\nfrom blue_line import read_with_surfaces,build_envelope,build_report,replay_report\nfrom blue_line.json_adapter import declaration_from_json\ncontext=json.loads(Path(\"data/example_contexts.json\").read_text())[\"blue_line_worked.json\"]\ndeclaration=declaration_from_json(json.loads(Path(\"data/declared_files/blue_line_worked.json\").read_text()))\nreading,surfaces=read_with_surfaces(declaration,as_of=context[\"review_date\"])\nenvelope=build_envelope(reading,subject_id=context[\"subject_id\"],source_snapshot_refs=tuple(context[\"source_snapshot_refs\"]))\nreplayed,_=replay_report(build_report(reading,surfaces))\nassert envelope==build_envelope(replayed,subject_id=context[\"subject_id\"],source_snapshot_refs=tuple(context[\"source_snapshot_refs\"]))\nprint(json.dumps(envelope,indent=2,sort_keys=True))"
+    },
+    {
+      "repository": "docxology/green_line",
+      "file": "green_line_worked.json",
+      "sha256": "86d13d4a000540d03079cf34d84f36276776ba754ca06cf2e5e9840b4351c29e",
+      "snapshot_kind": "immutable-commit",
+      "producer_repository": "docxology/green_line",
+      "producer_package_version": "0.5.0",
+      "commit": "70c7a41d7d98e2fb68c07230ddc79dd6ca5832f0",
+      "source_tree": "39ed7bc2080545447ba8c772f57cb7d315537299",
+      "source_url": "https://github.com/docxology/green_line/commit/70c7a41d7d98e2fb68c07230ddc79dd6ca5832f0",
+      "source_archive_sha256": "d6e3158f86da03e55f2775d1c29ebf0901485df25e7f1791964994d4537d6945",
+      "wheel_sha256": "b941b4edc3bbee9f53803bc072ad31437a918b1987efa6cae783daf70b527066",
+      "report_ref": "fc75e0ae8e09afccd0f688188900f822754bed0c29d1fa3253dc9ea497c6411d",
+      "native_report_file_sha256": "fc75e0ae8e09afccd0f688188900f822754bed0c29d1fa3253dc9ea497c6411d",
+      "verified_source_references": [
+        {
+          "reference": "scenario: docs/manuscript/04_examples.md",
+          "source_file_sha256": "8365fef373422d87904c26405ec7570281cae4100eff0df67ed78a9f1e2255c4",
+          "source_relative_path": "docs/manuscript/04_examples.md"
+        }
+      ],
+      "export_recipe": "uv run --no-sync python scripts/gen_envelopes.py --output-dir <separate_output> --source-commit 70c7a41d7d98e2fb68c07230ddc79dd6ca5832f0"
+    },
+    {
+      "repository": "docxology/copper_line",
+      "file": "copper_line_worked.json",
+      "sha256": "94167300c1137ca756d0c1c04dd6023c8e7c79e393bed1205c15fc0f79e1a8bb",
+      "snapshot_kind": "immutable-commit",
+      "producer_repository": "docxology/copper_line",
+      "producer_package_version": "0.3.0",
+      "commit": "760d3ad3defceada85ba4e98f99a86b019ed9c3f",
+      "source_tree": "4019e33c230654a83859a40f052bc8fc52174888",
+      "source_url": "https://github.com/docxology/copper_line/tree/760d3ad3defceada85ba4e98f99a86b019ed9c3f",
+      "tag": "v0.3.0",
+      "release_url": "https://github.com/docxology/copper_line/releases/tag/v0.3.0",
+      "version_doi": "10.5281/zenodo.25069691",
+      "fixture_sha256": "0dbfc7064a82bd19348f733b8563e39f2ea769f6a29b1722dedc86a6fbee1f59",
+      "source_archive_sha256": "688dfe73b1de0e995cbe3a63b772da468dc4bc7d7513bc479395d79e74bf3b33",
+      "wheel_sha256": "59e673f7bef4d64ffb4ef40c2b9c33727af26b9dd94ba48ccd7b0bf87ae03435",
+      "report_ref": "e00c4e0f7917bf600341626b19da4fd7cf340246b04851cf8e5e2bdad7bfdb68",
+      "native_report_file_sha256": "61b95fb9bae7edef1f357bb186f71a95e3350aac7cac6ec09f433efee6c29852",
+      "verified_source_references": [],
+      "export_recipe": "copper-line envelope examples/finite-time.json --as-of 2026-11-08"
+    },
+    {
+      "repository": "docxology/iron_line",
+      "file": "iron_line_worked.json",
+      "sha256": "655de4cd62d2c6b4254f84fc4c449c211472cd8c64c4db008e1eca5b234e3522",
+      "snapshot_kind": "immutable-commit",
+      "producer_repository": "docxology/iron_line",
+      "producer_package_version": "0.2.1",
+      "commit": "2bebc84a924c2c759c65e9b3a7502cae77b20b7d",
+      "source_tree": "36c902de2913ee211a0f5c41184b66e4d097ac0c",
+      "source_url": "https://github.com/docxology/iron_line/tree/2bebc84a924c2c759c65e9b3a7502cae77b20b7d",
+      "tag": "v0.2.1",
+      "release_url": "https://github.com/docxology/iron_line/releases/tag/v0.2.1",
+      "version_doi": "10.5281/zenodo.25069693",
+      "fixture_sha256": "0d74f4181edbca3bf4d1342aaaa22f8b7c4684857e9d02fef43475c9fb23a505",
+      "source_archive_sha256": "24ae2530227a1f30781c6183e73e14bf53f4176bb9682f1e791182824b305b71",
+      "wheel_sha256": "7a4179bf8eec03d1ec311b7c9a123074e83948b780fda418e4565e9d60103ebf",
+      "report_ref": "5fe7adcf6bce332d19dff4493eba48c7c431c7dd4248469734295a67b764b965",
+      "native_report_file_sha256": "53d7ddec69d2c0003daa2ca8efb83efc6557e3e86274fe0a5c6e1ccdfb9739fa",
+      "verified_source_references": [],
+      "export_recipe": "iron-line envelope data/examples/recovery.json --as-of 2026-10-20"
+    }
+  ]
+}
