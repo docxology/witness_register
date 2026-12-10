@@ -25,7 +25,7 @@ CURRENT_REFERENCES = (
     "golden_line",
     "white_line",
     "silver_line",
-    "violet_line",
+    "violet_line_public",
     "blue_line",
     "green_line",
     "copper_line",
@@ -104,7 +104,7 @@ def test_the_citation_names_this_repository_exactly() -> None:
 
 
 def test_current_citation_references_use_canonical_repository_identifiers() -> None:
-    """Citation identity does not imply public access to a private repository."""
+    """Use each current public producer repository, including the clean Violet project."""
 
     citation = CITATION.read_text(encoding="utf-8")
     zenodo = json.loads(ZENODO.read_text(encoding="utf-8"))

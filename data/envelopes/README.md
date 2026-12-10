@@ -1,65 +1,44 @@
 # Worked envelopes — provenance
 
-## Current edition: ten instruments
+## Current edition: ten public source snapshots
 
-The 0.4.0 edition exists at `releases/v0.4.0-element-admission/` and contains
-one native envelope from each of Red, Black, Golden, White, Silver, Violet,
-Blue, Green, Copper, and Iron. Seven public producers and the reviewed Copper
-and Iron examples were executed separately under actual native source custody.
-Violet deliberately preserves its exact previously approved synthetic 0.3.0
-envelope; it is not a newly executed current-source export. Main and Witness
-are not instrument envelopes. Earlier manifests and historical bytes are unchanged.
+The [0.6.0 cohort](releases/v0.6.0-public-instrument-release/README.md) holds one exact
+native export from each of Red, Black, Golden, White, Silver, Violet, Blue,
+Green, Copper, and Iron. The ten native subjects remain distinct. The
+manifest binds the exact exported bytes to the immutable public source
+snapshots, producer versions, recipes, and independently checked report
+digests. It also records the cohort review date, declared next use, and
+registrar decision reference. The cohort review date is distinct from the
+native dates preserved in the envelopes.
 
-The authored `manifest.json` records `cohort_id`, `reviewed_on`,
-`declared_next_use`, `classification_decision_ref`, and ten `siblings`. Each
-sibling entry names `repository` (`docxology/<line_id>`), `file`, the SHA-256
-of the exact held exported bytes in `sha256`, and its honest `snapshot_kind`.
-Public entries also record actual final source commit/tree identities,
-source-byte custody, declared version, and the native export recipe actually
-executed. The registrar's review moment does not replace native review dates
-or make distinct worked subjects correspond.
+The logical manifest repository for Violet is `docxology/violet_line` to
+match the native `line_id`. Its producer source is the separately published
+`docxology/violet_line_public` repository. Violet, Copper, and Iron have empty
+`source_snapshot_refs` as emitted. Public source custody is recorded separately
+in the manifest. A complete disclosure review includes subject text,
+opaque `native_status`, nonclaims, references, and manifest provenance.
 
-New manifests must author a nonblank string `classification_decision_ref`.
-No missing declaration inherits a prior registrar's authority. The only legacy
-exception is the complete, exact retained v0.2.0 manifest identified by its raw-byte
-SHA-256 in the builder; changing any field or formatting ends that exception.
-Directory names and a reused cohort label do not establish historical identity.
-Every export must still match that manifest's declared byte hash. This replay
-exception changes neither historical bytes nor the relation/projection schemas.
-
-Violet, Copper, and Iron are private. Their public entries use
-`snapshot_kind: disclosure-reviewed-synthetic-envelope`, identify only the
-approved exported bytes and disclosure review, and omit private commits,
-trees, source paths and export recipes. Their native envelopes are generated
-from disclosure-reviewed synthetic inputs and contain empty
-`source_snapshot_refs`. Preserve Violet's approved synthetic bytes and
-disclosure statement. Keep full native reports, provenance, replay receipts,
-private source identities and locators outside public Witness. Review every
-public byte, including `native_status`, subject text and nonclaims; an empty
-reference list alone is not a privacy audit.
+New manifests require a nonblank `classification_decision_ref`. The only
+legacy exception is the byte-identical v0.2.0 manifest verified by its exact
+SHA-256. A reformat or change to that file ends the exception.
 
 Reproduce the current two-state registration from the Witness root:
 
-```bash
-uv run python scripts/build_release_cohort.py data/envelopes/releases/v0.4.0-element-admission
+```sh
+uv run python scripts/build_release_cohort.py data/envelopes/releases/v0.6.0-public-instrument-release
 ```
 
-This checks exact exported-byte custody, strict JSON without duplicate fields
-or nonfinite extensions, envelope shape, and repository-to-line attribution.
-It writes only the new directory's `co_registration.json`, containing both
-states, preserved opaque native status, explicit `CANNOT_COMPARE` and
-`RETURN_DUE`, and held posture for the distinct native subjects. The builder
-does not execute export recipes or authenticate source claims or native
-report correspondence. Actual native generation, two-state replay, strict-input
-refusal checks, and isolated installed consumers passed for this edition; see the
-[0.4.0 packet](../../docs/releases/v0.4.0.md). These results are not native truth
-or permission.
+The builder checks exported-byte hashes, strict JSON, envelope shape and
+repository-to-line attribution before writing `co_registration.json` for the
+named directory. It preserves opaque native status and replays the scoped
+`CANNOT_COMPARE` and `RETURN_DUE` records with held posture. Native
+execution, report digest correspondence, and approval of the registrar
+decision have their own evidence. See the [0.6.0 packet](../../docs/releases/v0.6.0.md).
 
-The preceding
-[`v0.3.1-runtime-source-refresh` edition](releases/v0.3.1-runtime-source-refresh/README.md)
-is retained historical evidence, together with all other eight-member
-editions. Edition-specific tests independently declare each older roster and
-the new ten-member roster; citation URLs cannot substitute for missing exports.
+The [0.4.0 packet](../../docs/releases/v0.4.0.md) records the earlier
+disclosure-reviewed synthetic scope. That cohort holds its exact earlier
+Violet bytes, empty source reference lists for the three then-private
+producers, and its original manifest, chain and independent membership.
 
 ## Retained release cohorts
 
