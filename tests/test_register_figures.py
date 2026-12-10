@@ -9,18 +9,21 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
 
+from witness_register.atlas import COHORT, RELEASE_EVIDENCE, load_evidence
 from witness_register.figures import (
     MAX_CANVAS_WIDTH,
     MIN_TEXT_SIZE,
     PLATES,
-    battery_plate,
     build_figures,
-    chain_plate,
+    cohort_plate,
     cover_plate,
+    relation_plate,
+    seals_plate,
     projection_plate,
     svg_document,
     text,
@@ -64,8 +67,8 @@ def test_svg_document_refuses_a_canvas_wider_than_the_cap() -> None:
 
 
 def test_every_plate_svg_is_deterministic_across_two_calls() -> None:
-    for build in (chain_plate, projection_plate, battery_plate):
-        assert build() == build(), build.__name__
+    for plate in PLATES:
+        assert plate.build() == plate.build(), plate.label
 
 
 def test_no_text_overflows_the_canvas_extent() -> None:
@@ -84,7 +87,8 @@ def test_no_text_overflows_the_canvas_extent() -> None:
         r'<text x="(\d+(?:\.\d+)?)"[^>]*text-anchor="end"[^>]*>(.*?)</text>'
     )
     left_re = _re.compile(r'<text x="(\d+(?:\.\d+)?)"[^>]*>(.*?)</text>')
-    for build in (cover_plate, chain_plate, projection_plate, battery_plate):
+    for plate in PLATES:
+        build = plate.build
         svg = build()
         width = int(_re.search(r'width="(\d+)"', svg).group(1))
         for m in anchor_re.finditer(svg):
@@ -106,15 +110,60 @@ def test_no_text_overflows_the_canvas_extent() -> None:
             size_m = _re.search(r'font-size="(\d+)"', m.group(0))
             if size_m:
                 size = float(size_m.group(1))
+            assert size >= MIN_TEXT_SIZE, f"{build.__name__}: label below print floor"
             width_estimate = len(raw) * size * 0.5
             assert x + width_estimate <= width + 1, (
                 f"{build.__name__}: '{raw[:40]}…' at x={x} may overflow {width}"
             )
 
 
-def test_projection_labels_fit_their_column() -> None:
-    import xml.etree.ElementTree as ET
+def _visible_labels(svg: str) -> str:
+    root = ET.fromstring(svg)
+    return " ".join(
+        element.text or "" for element in root.iter("{http://www.w3.org/2000/svg}text")
+    )
 
+
+def test_atlas_shows_the_exact_published_cohort_and_scope() -> None:
+    saved = json.loads((COHORT / "co_registration.json").read_text(encoding="utf-8"))
+    initial, current = saved["states"]
+    cover = _visible_labels(cover_plate())
+    subjects = _visible_labels(cohort_plate())
+    for envelope in current["payload"]["envelopes"]:
+        line = envelope["line_id"].removesuffix("_line").title()
+        assert line in cover
+        assert envelope["subject_id"] in subjects
+        assert envelope["review_date"] in subjects
+    assert initial["state_digest"][:20] in cover
+    relations = _visible_labels(relation_plate())
+    chain = _visible_labels(seals_plate())
+    for relation in current["payload"]["relations"]:
+        assert relation["relation_type"] in relations
+        assert relation["relation_type"] in chain
+    assert current["state_digest"] in chain
+    assert "0 · Held" in chain
+    assert saved["projection"]["declared_next_use"] in chain
+
+
+def test_atlas_refuses_a_mismatched_published_chain(tmp_path: Path) -> None:
+    copied = tmp_path / "cohort"
+    shutil.copytree(COHORT, copied)
+    record = copied / "co_registration.json"
+    record.write_bytes(record.read_bytes().rstrip() + b"  \n")
+    with pytest.raises(ValueError, match="differs from the published co-registration"):
+        load_evidence(copied)
+
+
+def test_atlas_requires_the_replayed_tip_in_release_evidence(tmp_path: Path) -> None:
+    anchor = tmp_path / "release.md"
+    original = RELEASE_EVIDENCE.read_text(encoding="utf-8")
+    tip = load_evidence().tip
+    anchor.write_text(original.replace(tip, "0" * len(tip)), encoding="utf-8")
+    with pytest.raises(ValueError, match="same sealed tip"):
+        load_evidence(release_evidence=anchor)
+
+
+def test_projection_labels_fit_their_column() -> None:
     root = ET.fromstring(projection_plate())
     labels = [
         node
@@ -139,14 +188,26 @@ def test_build_writes_every_artifact_and_an_accurate_registry(tmp_path) -> None:
     written = build_figures(tmp_path)
     names = {path.name for path in written}
     for plate in PLATES:
-        assert plate.filename in names
-        assert plate.filename.replace(".png", ".svg") in names
+        path = Path(plate.filename)
+        assert path.with_suffix(".svg").name in names
+        assert path.with_suffix(".png").name in names
     registry = json.loads((tmp_path / "figure_registry.json").read_text("utf-8"))
     import hashlib
 
+    atlas_files = {"wr_cover.svg", "wr_cohort.svg", "wr_relation.svg", "wr_seals.svg"}
+    assert {
+        entry["filename"]
+        for entry in registry["figures"]
+        if entry["filename"].endswith(".svg")
+    } == atlas_files
     for entry in registry["figures"]:
-        png = tmp_path / entry["filename"]
-        assert hashlib.sha256(png.read_bytes()).hexdigest() == entry["png_digest"]
+        primary = tmp_path / entry["filename"]
+        for suffix in ("svg", "png"):
+            path = primary.with_suffix("." + suffix)
+            assert (
+                hashlib.sha256(path.read_bytes()).hexdigest()
+                == entry[f"{suffix}_digest"]
+            )
 
 
 @pytest.mark.skipif(not RSVG_AVAILABLE, reason="rsvg-convert not on PATH")
@@ -169,6 +230,7 @@ def test_the_registry_digest_check_rejects_a_replaced_image(tmp_path) -> None:
     build_figures(tmp_path)
     registry = json.loads((tmp_path / "figure_registry.json").read_text("utf-8"))
     target = tmp_path / registry["figures"][0]["filename"]
+    target = target.with_suffix(".png")
     target.write_bytes(b"not the plate that was registered")
     assert (
         hashlib.sha256(target.read_bytes()).hexdigest()
