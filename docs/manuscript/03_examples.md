@@ -115,7 +115,7 @@ review covers the entire envelope, including opaque native status,
 subject text and nonclaims.
 
 The cohort replay uses two sealed states and preserves every native
-envelope by value. The proposed transport classification records
+envelope by value. The registrar's scoped transport decision records
 `CANNOT_COMPARE` and an open `RETURN_DUE` correspondence obligation.
 These records hold projection at $0$ for the declared use. The release
 evidence identifies the registrar decision and the seal to anchor
