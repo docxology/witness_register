@@ -21,18 +21,17 @@ Thin build entry points. No business logic here — import from `witness_registe
 See [AGENTS.md](AGENTS.md) for the working contract.
 ## Release cohort replay
 
-`uv run python scripts/build_release_cohort.py data/envelopes/releases/v0.4.0-element-admission`
+`uv run python scripts/build_release_cohort.py data/envelopes/releases/v0.6.0-public-instrument-release`
 checks exported byte custody, strict JSON, envelope shape and line attribution,
 then writes deterministic `co_registration.json`. The release owner first
 produces ten real native exports from actual final producer sources and
 authors their manifest. The directory argument is required: no default command
 rewrites a retained cohort.
 
-Seven public native exports carry actual disclosed producer custody and
-executed recipes. Copper, Iron, and Violet contribute separately
-disclosure-reviewed synthetic exports with empty source references. Their
-public manifest entries contain no private commit, tree, source path, or
-export recipe; full native provenance and replay evidence stay private.
+All ten native exports carry reviewed public source custody and executed
+recipes. The Violet, Copper, and Iron envelopes retain their empty source
+references exactly as emitted. The older private-producer boundary remains
+documented with the retained 0.4.0 transport record.
 See the [complete authoring contract](../data/envelopes/README.md).
 
 Set `classification_decision_ref` to the new registrar's explicit nonblank string

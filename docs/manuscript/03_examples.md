@@ -98,31 +98,32 @@ the envelope shape, not its native report, consent, truth or applicability.
 
 ## Current native transport edition
 
-The 0.4.0 edition in `data/envelopes/releases/v0.4.0-element-admission/`
-contains ten actual native envelopes with ten distinct worked subjects.
-Seven public producers were executed separately under source-bound custody.
-Copper and Iron contribute separately disclosure-reviewed synthetic exports.
-Violet retains its exact previously approved synthetic 0.3.0 envelope; it is
-not relabeled as a new export from the current private source edition.
-Each older cohort keeps its explicit eight-instrument membership and unchanged
-bytes. The original four-export figures remain historical demonstrations.
+The 0.6.0 cohort holds ten native envelopes with ten distinct worked
+subjects. Each exporter ran separately from its immutable public source.
+The current Violet, Copper, and Iron exports use their tagged releases.
+The historical 0.4.0 cohort retains its earlier approved synthetic
+envelopes, including the original Violet bytes. Older eight-member
+cohorts and the original four-export figure remain distinct records.
 
-The current manifest binds exact exported-byte hashes and explicit registrar
-decisions. Public entries retain disclosed producer identities and executed
-native recipes. The three private entries contain empty source references and
-no private commit, tree, source path, or recipe. Full native reports, replay
-evidence, and private provenance remain outside public Witness. An empty
-reference list is not a substitute for separate disclosure review.
+The manifest records each exported-byte hash, package version, source
+revision and tree, complete report digest and executed recipe. The
+Violet envelope's logical line identity is `violet_line` and its released
+source is in `violet_line_public`. Violet, Copper, and Iron emit empty
+source reference lists. Public source provenance in the manifest and the
+references in each envelope describe separate surfaces. The release
+review covers the entire envelope, including opaque native status,
+subject text and nonclaims.
 
-The native builder produced two sealed states. Replay reproduced the stored
-chain and held projection exactly. The registrar's `CANNOT_COMPARE` relation
-and open `RETURN_DUE` correspondence obligation remain visible; the projection
-is $0$. Installed wheel and source-distribution consumers exercised the same
-ten envelopes through public APIs without importing the checkout or siblings.
-They preserved opaque native status, subjects, dates, nonclaims, and references.
-Changed or misattributed exports and non-strict JSON were refused.
+The cohort replay uses two sealed states and preserves every native
+envelope by value. The proposed transport classification records
+`CANNOT_COMPARE` and an open `RETURN_DUE` correspondence obligation.
+These records hold projection at $0$ for the declared use. The release
+evidence identifies the registrar decision and the seal to anchor
+independently of the cohort. The installed wheel and source distribution
+tests exercise the same ten envelopes through the public API and check
+status, subjects, dates, nonclaims, and exact references.
 
-These actual transport results establish neither a shared subject nor native
-report truth, freshness, or a favorable assessment. Additional resource and
-recovery reports cannot compensate for a block, protected absence, or unmet
-return. The state chain remains internally checked but externally unanchored.
+The result concerns envelope transport among distinct synthetic examples.
+A new shared-subject use requires separate correspondence authority and
+evidence. Additional envelopes leave protected absences, authored blocks
+and open returns visible.

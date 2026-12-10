@@ -50,8 +50,8 @@ guard undiscriminating fails the guard's positive control, not just review:
 - `tests/test_standalone.py` — current wheel and source-distribution installs
   consume all ten actual envelopes through public APIs under `-I`, without
   checkout or sibling imports. Intake, chain seals, and held projection retain
-  opaque status, report references, nonclaims, and the three private instruments'
-  empty source references. Relative-link and disposable-file checks retain their
+  opaque status, report references, nonclaims, and the source references each
+  native exporter actually supplied. Relative-link and disposable-file checks retain their
   planted-defect controls. No AST, source-scanning, or sentence wiring gates.
 
 ## Rendering (external, optional)
