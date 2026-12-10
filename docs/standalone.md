@@ -14,11 +14,11 @@ The sibling works —
 [golden_line](https://github.com/docxology/golden_line),
 [white_line](https://github.com/docxology/white_line),
 [silver_line](https://github.com/docxology/silver_line),
-[violet_line](https://github.com/docxology/violet_line) (private),
+[violet_line](https://github.com/docxology/violet_line_public),
 [blue_line](https://github.com/docxology/blue_line),
 [green_line](https://github.com/docxology/green_line),
-[copper_line](https://github.com/docxology/copper_line) (private),
-[iron_line](https://github.com/docxology/iron_line) (private), and the set reader
+[copper_line](https://github.com/docxology/copper_line),
+[iron_line](https://github.com/docxology/iron_line), and the set reader
 [line_set](https://github.com/docxology/line_set) — live in their own
 repositories. A separated copy of this one is a clone held on its own, with
 no sibling checkout beside it and no monorepo around it. This document
@@ -26,9 +26,10 @@ states what that copy can do and what it cannot.
 
 Source availability can be optional or access-controlled. A stored envelope
 or declared roster member does not imply a current runnable source checkout.
-The three private instruments contribute only disclosure-reviewed synthetic
-public envelopes with empty source references. Full private native provenance
-and replay evidence remain outside public Witness.
+The current cohort uses public release custody for Violet, Copper, and
+Iron. Their reviewed synthetic envelopes retain the empty source references
+emitted by their exporters. Full private provenance and replay evidence from
+the historical editions remain outside public Witness.
 
 ## What it can do alone
 
@@ -54,7 +55,7 @@ envelopes and authored cohort records as copied JSON data. Public APIs perform
 intake, sealing, append-only updates, chain verification, and held projection,
 comparing their results to the pinned co-registration. Behavioral guards retain
 opaque native status, report references and nonclaims, distinct native subjects,
-and empty source references for all three private instruments. The separate
+and the exact source references supplied by each current exporter. The separate
 source-cohort integration test exercises the repository's builder; installed
 consumers do not import it. No source scanner or docstring wording assertion is
 needed to enforce this isolation, and the project's no-mock policy is unchanged.

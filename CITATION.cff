@@ -1,9 +1,8 @@
 cff-version: 1.2.0
-message: "Cite proposed source version 0.5.0 by repository and version. The references identify earlier editions, not this candidate or a standalone manuscript."
+message: "Cite source version 0.6.0 by repository and exact tag or revision. The Witness Register DOI references identify earlier archived editions."
 type: software
 title: "The Witness Register: Co-Registration Without Aggregation"
-version: "0.5.0"
-date-released: "2026-11-09"
+version: "0.6.0"
 authors:
   - family-names: "Friedman"
     given-names: "Daniel Ari"
@@ -42,7 +41,7 @@ references:
       - family-names: "Friedman"
         given-names: "Daniel Ari"
     doi: "10.5281/zenodo.24069488"
-    notes: "Previously verified source ZIP only; not a standalone rendered manuscript or proposed 0.5.0 source."
+    notes: "Identifier for the previously verified 0.4.0 source ZIP."
   - type: software
     title: "The Witness Register: Co-Registration Without Aggregation"
     version: "0.1.1"
@@ -110,8 +109,8 @@ references:
     authors:
       - family-names: "Friedman"
         given-names: "Daniel Ari"
-    repository-code: "https://github.com/docxology/violet_line"
-    notes: "Private repository; public registration uses a separately disclosure-reviewed synthetic envelope, not private native provenance."
+    repository-code: "https://github.com/docxology/violet_line_public"
+    notes: "Public release source for the logical violet_line producer."
 
   - type: software
     title: "blue_line"
@@ -134,7 +133,7 @@ references:
         given-names: "Daniel Ari"
         orcid: "https://orcid.org/0000-0001-6232-9096"
     repository-code: "https://github.com/docxology/copper_line"
-    notes: "Dimensioned resource use, outstanding commitments, and bearer attribution. Private repository; public registration uses a separately disclosure-reviewed synthetic envelope."
+    notes: "Dimensioned resource use, outstanding commitments, and bearer attribution. The current cohort uses the public tagged source."
 
   - type: software
     title: "iron_line"
@@ -143,4 +142,4 @@ references:
         given-names: "Daniel Ari"
         orcid: "https://orcid.org/0000-0001-6232-9096"
     repository-code: "https://github.com/docxology/iron_line"
-    notes: "Scenario-bound recorded recovery target comparisons. Private repository; public registration uses a separately disclosure-reviewed synthetic envelope."
+    notes: "Scenario-bound recorded recovery target comparisons. The current cohort uses the public tagged source."

@@ -282,7 +282,8 @@ def test_register_works_with_no_sibling_packages(
         assert result.returncode == 0, result.stdout + result.stderr
     cohort = tmp_path / "cohort"
     shutil.copytree(
-        PROJECT_ROOT / "data/envelopes/releases/v0.4.0-element-admission", cohort
+        PROJECT_ROOT / "data/envelopes/releases/v0.6.0-public-instrument-release",
+        cohort,
     )
     program = """
 import importlib

@@ -1,11 +1,11 @@
 # Publication and citation
 
-Source edition **0.5.0**, dated November 9, 2026. Cite inspected source by
-repository, version, and exact revision. A source version is not a release,
-qualification, rendered-manuscript, or deposit receipt:
+Source edition **0.6.0** accompanies the manuscript dated December 10, 2026.
+Cite the software by repository, version, and exact source revision. Its
+release, native qualification, render, and any deposit have separate evidence.
 
 > Friedman, D. A. (2026). *The Witness Register: Co-Registration Without
-> Aggregation* (source version 0.5.0) [Software source].
+> Aggregation* (source version 0.6.0) [Software source].
 > <https://github.com/docxology/witness_register>.
 
 Previously verified source archive: **0.4.0** /
@@ -19,7 +19,7 @@ not because current DOIs are permanently forbidden.
 Historical **0.1.1** / `10.5281/zenodo.22833511`
 ([archived record](https://zenodo.org/records/22833511)) remains a separate CFF
 reference. The live API observation on 2026-10-21 verified that older title and
-version; it does not identify 0.4.0 or this 0.5.0 source edition. Prior packets and fixtures
+version; it does not identify 0.4.0 or this 0.6.0 source edition. Prior packets and fixtures
 retain their original versions.
 
 `version.py`, `pyproject.toml`, `uv.lock`, `CITATION.cff`, `.zenodo.json`, manuscript
@@ -30,22 +30,16 @@ The package version does not change the canonical register 2.0 payloads,
 decision 1.0 records, or `line.report-envelope/1.0` transport. Native schema
 versions (including Silver/Violet 3.0) belong to their producers, not this
 register. Exact exported-byte custody proves neither native correspondence
-nor currentness. All prior cohorts, including `v0.3.1-runtime-source-refresh`,
-and prior release packets remain unchanged. The actual
-`v0.4.0-element-admission` edition holds ten native exports and a reproduced
-two-state registration. Seven public producer recipes and reviewed Copper/Iron
-synthetic exports have real native custody; Violet's exact older approved
-synthetic export is explicitly preserved, not relabeled. See the
-[cohort authoring contract](../data/envelopes/README.md).
+nor currentness. The [0.6.0 release evidence](releases/v0.6.0.md)
+records a distinct-subject cohort from ten public source snapshots, including
+the new tagged releases of Violet, Copper, and Iron. It records the public
+source and whole-payload review separately from the source references in the
+native envelopes. [Cohort authoring and custody](../data/envelopes/README.md)
 
-Copper, Iron, and Violet are private instruments. Public Witness additions
-contain only separately disclosure-reviewed synthetic native exports with
-empty `source_snapshot_refs`; full native provenance, source revisions and
-trees, source paths, private export recipes, native reports and replay
-receipts stay outside public Witness. Preserve Violet's approved synthetic
-bytes and disclosure statement. Review the entire proposed public payload,
-manifest and rendered artifacts, not just the reference list. Repository
-citations name works without implying public source access.
+The historical [0.4.0 packet](releases/v0.4.0.md) describes seven public
+producers and a separately reviewed synthetic-only disclosure for the
+three instruments under their then-private custody. The originally approved
+Violet example and prior custody records stay in that cohort.
 
 The current family has ten instruments, the Main reader, and this separate
 Witness companion. Witness remains outside `LINE_SET` and the eleven-work
@@ -76,8 +70,8 @@ blanket future publication. For a future owner-authorized release, retain the
 authorized existing hook and verify the resulting archive's actual identity
 and contents. Without explicit archive-publication authority, a Zenodo hook
 or inconclusive observation still blocks the Release object.
-PyPI publication, private-source disclosure, and new deposit automation for
-private Violet, Copper, and Iron remain unauthorized.
+PyPI publication, private-source disclosure, and new deposit automation
+require separate authorization.
 
 After release, changes to `main` require another version. Do not amend the
 published tag to add a DOI; plan metadata and re-rendering as a new versioned
@@ -89,8 +83,8 @@ The register co-registers instruments beside their set reader; it is not
 another instrument. Siblings are referenced by name and GitHub URL, never
 imported. The README lists the family. Fixture provenance records tags and
 commits actually used and distinguishes historical examples from refreshed
-exports. Private instruments supply only disclosure-reviewed synthetic public
-envelopes; their full private native provenance is not published here.
+exports. The new cohort includes only reviewed synthetic envelopes and public
+source provenance. Private native working evidence remains under its original custody.
 
 Run every gate in [AGENTS.md](../AGENTS.md), plus the type check in
 [development](development.md). Regenerate the formalism ledger and inspect

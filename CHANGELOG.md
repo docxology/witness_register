@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 — 2026-12-10
+
+- Add a separate ten-envelope transport cohort from exact public producer
+  snapshots. Violet, Copper, and Iron use their new tagged releases.
+- Bind the exact envelope bytes, source revisions, report digests, and public
+  custody. Preserve the prior cohorts and their scope.
+- Exercise the new cohort through independently installed wheel and source
+  distribution consumers. Retain the authored incomparability and
+  correspondence return in its two-state transport registration.
+
 ## 0.5.0 — 2026-11-09
 
 - Preserve malformed raw envelope and holding sequence values for inspection
