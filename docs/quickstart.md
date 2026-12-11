@@ -58,24 +58,27 @@ The opening graphics replay the released cohort and use the registered
 SVG sources for the cover and three pages before Contents.
 
 ```bash
-project_root="$(pwd -P)"
-TEMPLATE_REV="9a258000e7d762e77f554fe416d1aa21f269d7ee"
-if [ -z "${TEMPLATE:-}" ]; then
-  TEMPLATE="$(mktemp -d)/template"
-  git clone https://github.com/docxology/template.git "$TEMPLATE"
-  git -C "$TEMPLATE" switch --detach "$TEMPLATE_REV"
-fi
-test "$(git -C "$TEMPLATE" rev-parse HEAD)" = "$TEMPLATE_REV"
-git -C "$TEMPLATE" submodule update --init -- infrastructure/steganography/kmyth
-uv sync --locked --python 3.14 --all-groups
-uv run --no-sync --python 3.14 python scripts/build_figures.py
+(
+  set -e
+  project_root="$(pwd -P)"
+  TEMPLATE_REV="9a258000e7d762e77f554fe416d1aa21f269d7ee"
+  if [ -z "${TEMPLATE:-}" ]; then
+    TEMPLATE="$(mktemp -d)/template"
+    git clone https://github.com/docxology/template.git "$TEMPLATE"
+    git -C "$TEMPLATE" switch --detach "$TEMPLATE_REV"
+  fi
+  test "$(git -C "$TEMPLATE" rev-parse HEAD)" = "$TEMPLATE_REV"
+  git -C "$TEMPLATE" submodule update --init -- infrastructure/steganography/kmyth
+  uv sync --locked --python 3.14 --all-groups
+  uv run --no-sync --python 3.14 python scripts/build_figures.py
 
-cd "$TEMPLATE"
-uv sync --locked --no-dev --python 3.14
-mkdir -p projects/working
-ln -s "$project_root" projects/working/witness_register
-uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/witness_register --skip-manuscript-hydration
-uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/witness_register
+  cd "$TEMPLATE"
+  uv sync --locked --no-dev --python 3.14
+  mkdir -p projects/working
+  ln -s "$project_root" projects/working/witness_register
+  uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/witness_register --skip-manuscript-hydration
+  uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/witness_register
+)
 ```
 
 The renderer uses [the authored manuscript](manuscript/README.md) and the
