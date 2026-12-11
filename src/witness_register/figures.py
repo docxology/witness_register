@@ -5,8 +5,9 @@ the chain plate seals and verifies an actual two-state chain over the four
 real exported envelopes in ``data/envelopes/``, the projection plate prints
 what ``project`` actually returned for each constructed state, and the
 battery plate prints ``run_battery``'s own results including the live proof
-that every case rejects its injected-wrong variant. Nothing is typed in as a
-literal that the code could have produced.
+that every case rejects its injected-wrong variant. The opening atlas replays
+the approved ten-envelope public cohort and binds its pictured seal to the
+edition's release evidence.
 
 Design constraints, shared with the sibling line works but written natively:
 
@@ -19,9 +20,9 @@ Design constraints, shared with the sibling line works but written natively:
   :func:`text` raises below the floor rather than shipping an unreadable
   label. ``tests/test_register_figures.py`` re-derives the arithmetic from
   the config.
-- **No color of its own.** The register is not a line and has no color in
-  the set's sense; the plates are grayscale on paper, and no meaning is
-  carried by ink alone — every distinction also has a word.
+- **Neutral register, named channels.** The historical plates use grayscale.
+  The opening atlas places muted channel accents on a neutral register field.
+  Each channel is labeled independently of its accent.
 - **Determinism.** Two builds are byte-identical; the registry records the
   SHA-256 of every artifact so a replaced image fails the check, not review.
 
@@ -41,6 +42,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from collections.abc import Callable
 
+from .atlas import cohort_plate, cover_plate, relation_plate, seals_plate
 from .battery import CASE_IDS, BatteryError, run_battery
 from .envelopes import intake_envelope
 from .projection import project
@@ -652,268 +654,57 @@ class PlateSpec:
     epistemic_boundary: str
 
 
-def cover_plate() -> str:
-    """Render a rich cover plate for the Witness Register title page.
-
-    The register has no color of its own, so this cover uses only the
-    grayscale palette. Four schematic vertical ledger columns — not a current
-    instrument count — carry distinct hatch textures and run in parallel without
-    converging. A horizontal register band crosses all four, carrying the
-    title; ledger rules repeat beneath. A circular seal block at the base
-    marks each column, and the witness mark sits apart, above and alone.
-    """
-
-    width, height = 1600, 1100
-
-    def _ledger_rules(start_y, count, spacing, stroke=MID, opacity="0.12"):
-        lines = []
-        for i in range(count):
-            y = start_y + i * spacing
-            lines.append(
-                f'<line x1="80" y1="{y}" x2="1520" y2="{y}" '
-                f'stroke="{stroke}" stroke-width="1" opacity="{opacity}"/>'
-            )
-        return lines
-
-    def _column_hatch(cx, top, bot, kind, count=12):
-        """Four kinds of grayscale hatching in a vertical column."""
-        lines = []
-        col_w = 340
-        x0 = cx - col_w // 2
-        x1 = cx + col_w // 2
-        if kind == 0:  # dense vertical tick-marks
-            for i in range(count):
-                xx = x0 + 40 + i * (col_w - 80) // max(count - 1, 1)
-                lines.append(
-                    f'<line x1="{xx}" y1="{top - 40}" x2="{xx}" y2="{bot + 40}" '
-                    f'stroke="{INK}" stroke-width="{1.2 + (i % 3) * 0.6}" '
-                    f'opacity="{0.06 + (i % 5) * 0.03}"/>'
-                )
-        elif kind == 1:  # diagonal cross-hatch
-            for i in range(count):
-                offset = i * (col_w) // count
-                lines.append(
-                    f'<line x1="{x0 + offset}" y1="{top}" '
-                    f'x2="{x0 + offset + 80}" y2="{bot}" '
-                    f'stroke="{MID}" stroke-width="1.4" opacity="0.08"/>'
-                )
-                lines.append(
-                    f'<line x1="{x1 - offset}" y1="{top}" '
-                    f'x2="{x1 - offset - 80}" y2="{bot}" '
-                    f'stroke="{MID}" stroke-width="1.0" opacity="0.06"/>'
-                )
-        elif kind == 2:  # ledger lines (horizontal rules)
-            for i in range(count):
-                yy = top + 20 + i * (bot - top - 40) // max(count - 1, 1)
-                lines.append(
-                    f'<line x1="{x0 + 30}" y1="{yy}" x2="{x1 - 30}" y2="{yy}" '
-                    f'stroke="{DARK}" stroke-width="0.8" opacity="0.07"/>'
-                )
-        else:  # dotted column
-            for i in range(count):
-                for j in range(3):
-                    xx = x0 + 50 + (i * (col_w - 100)) // max(count - 1, 1)
-                    yy = top + 30 + j * (bot - top - 60) // 2
-                    lines.append(
-                        f'<circle cx="{xx}" cy="{yy}" r="2.5" '
-                        f'fill="{MID}" opacity="0.09"/>'
-                    )
-        return lines
-
-    body: list[str] = []
-    col_centers = [240, 590, 940, 1290]
-    col_top = 180
-    col_bot = 370
-
-    # Four vertical ledger columns with distinct textures
-    for i, cx in enumerate(col_centers):
-        body.extend(_column_hatch(cx, col_top, col_bot, kind=i, count=14))
-        # Column boundary
-        body.append(
-            f'<line x1="{cx - 170}" y1="{col_top - 60}" '
-            f'x2="{cx - 170}" y2="{col_bot + 60}" '
-            f'stroke="{MID}" stroke-width="0.5" opacity="0.25"/>'
-        )
-
-    # Right edge of last column
-    body.append(
-        f'<line x1="{col_centers[-1] + 180}" y1="{col_top - 60}" '
-        f'x2="{col_centers[-1] + 180}" y2="{col_bot + 60}" '
-        f'stroke="{MID}" stroke-width="0.5" opacity="0.25"/>'
-    )
-
-    # Top rule above columns
-    body.append(
-        f'<line x1="{col_centers[0] - 170}" y1="{col_top - 60}" '
-        f'x2="{col_centers[-1] + 180}" y2="{col_top - 60}" '
-        f'stroke="{INK}" stroke-width="1.5" opacity="0.40"/>'
-    )
-
-    # -- Horizontal register band crossing all four columns --
-    band_y1, band_y2 = 420, 500
-    body.append(
-        f'<rect x="80" y="{band_y1}" width="1440" height="{band_y2 - band_y1}" '
-        f'fill="{CARD}" stroke="{MID}" stroke-width="1" opacity="0.65"/>'
-    )
-    # Subtle ledger lines inside the band
-    for i in range(3):
-        y = band_y1 + 10 + i * 25
-        body.append(
-            f'<line x1="100" y1="{y}" x2="1700" y2="{y}" '
-            f'stroke="{FAINT}" stroke-width="0.8"/>'
-        )
-
-    # -- Title block --
-    body.append(text(120, 480, "THE WITNESS REGISTER", 48, INK, weight="700"))
-
-    # -- Subtitle --
-    body.append(text(120, 538, "Co-Registration Without Aggregation", 28, MID))
-
-    # -- Description lines --
-    body.append(
-        text(
-            120,
-            586,
-            "A shared register for line report envelopes that never ranks, merges, or overrides the instruments it holds",
-            20,
-            DARK,
-        )
-    )
-    body.append(
-        text(
-            120,
-            620,
-            "Shared register beside the line set · append-only co-registration of report envelopes",
-            18,
-            MID,
-        )
-    )
-    body.append(
-        text(
-            120,
-            650,
-            "typed cross-line relations · a bounded posture that never erases the state",
-            18,
-            MID,
-        )
-    )
-
-    # -- Ledger rules below text --
-    body.extend(_ledger_rules(700, 18, 16, MID, "0.10"))
-
-    # -- Four seal circles at the bottom --
-    seal_y = 870
-    seal_labels = ["BLACK", "GOLDEN", "RED", "WHITE"]
-    for i, cx in enumerate(col_centers):
-        # Outer seal ring
-        body.append(
-            f'<circle cx="{cx}" cy="{seal_y}" r="48" fill="none" '
-            f'stroke="{INK}" stroke-width="2.5" opacity="0.55"/>'
-        )
-        # Inner ring
-        body.append(
-            f'<circle cx="{cx}" cy="{seal_y}" r="36" fill="none" '
-            f'stroke="{MID}" stroke-width="1" opacity="0.35"/>'
-        )
-        # Label
-        body.append(text(cx, seal_y - 10, seal_labels[i], 18, INK, weight="700"))
-        body.append(text(cx, seal_y + 14, "LINE", 18, MID))
-        # Small witness dot inside
-        body.append(
-            f'<circle cx="{cx}" cy="{seal_y + 38}" r="4" fill="{DARK}" opacity="0.50"/>'
-        )
-
-    # -- The separated witness mark, above and alone --
-    mark_x, mark_y = 800, 108
-    body.append(
-        f'<circle cx="{mark_x}" cy="{mark_y}" r="22" fill="{CARD}" '
-        f'stroke="{INK}" stroke-width="3"/>'
-    )
-    body.append(text(mark_x, mark_y + 2, "w", 28, INK, weight="700"))
-    # Radiating witness lines
-    for angle in [0, 45, 90, 135, 180, 225, 270, 315]:
-        import math
-
-        rad = math.radians(angle)
-        x1 = mark_x + 28 * math.cos(rad)
-        y1 = mark_y + 28 * math.sin(rad)
-        x2 = mark_x + 38 * math.cos(rad)
-        y2 = mark_y + 38 * math.sin(rad)
-        body.append(
-            f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" '
-            f'stroke="{MID}" stroke-width="1" opacity="0.30"/>'
-        )
-
-    # -- Right-side version panel -- (right-anchored so it cannot clip at the canvas edge)
-    body.append(text_right(1520, 96, __version__, 20, MID))
-    body.append(text_right(1520, 122, "LIVING REGISTER", 18, FAINT))
-
-    # -- Footer --
-    body.append(
-        f'<line x1="80" y1="1010" x2="1520" y2="1010" '
-        f'stroke="{MID}" stroke-width="0.5" opacity="0.30"/>'
-    )
-    body.append(text(120, 1040, "WITNESS REGISTER — CO-REGISTRATION", 18, MID))
-    body.append(
-        text_right(
-            1520, 1040, "co-registration · append-only · typed relations", 18, FAINT
-        )
-    )
-
-    # -- Corner ledger marks --
-    for corner_x in [80, 1520]:
-        for corner_y in [80, 1010]:
-            body.append(
-                f'<line x1="{corner_x}" y1="{corner_y - 12}" '
-                f'x2="{corner_x}" y2="{corner_y}" '
-                f'stroke="{INK}" stroke-width="1" opacity="0.40"/>'
-            )
-            body.append(
-                f'<line x1="{corner_x - 12}" y1="{corner_y}" '
-                f'x2="{corner_x}" y2="{corner_y}" '
-                f'stroke="{INK}" stroke-width="1" opacity="0.40"/>'
-            )
-
-    return svg_document(
-        width,
-        height,
-        body,
-        "Rich cover plate for the Witness Register: four vertical ledger columns "
-        "with distinct grayscale hatch textures run in parallel without converging; "
-        "a horizontal register band carries the title; four seal circles mark the "
-        "instruments below; the witness mark sits above, alone.",
-    )
-
-
 PLATES: tuple[PlateSpec, ...] = (
     PlateSpec(
         label="fig:wr-cover",
-        filename="wr_cover.png",
+        filename="wr_cover.svg",
         build=cover_plate,
-        caption=(
-            "The Witness Register cover plate: four vertical ledger columns "
-            "with distinct grayscale hatch textures run in parallel without "
-            "converging; a horizontal register band carries the title across "
-            "all four; four seal circles mark the instruments below, and the "
-            "witness mark sits above and alone. The cover uses only the "
-            "register's grayscale palette — no color that would affiliate "
-            "it with any one instrument."
-        ),
-        alt=(
-            "Four vertical ledger columns with distinct gray hatch textures "
-            "on a warm paper field, joined by a horizontal register band "
-            "bearing the title; four seal circles anchor the base; a "
-            "circular witness mark floats above the columns."
-        ),
-        source="witness_register.figures.cover_plate, live version",
-        interpretive_claim=(
-            "The cover is a deterministic composition from the register's "
-            "own palette; it states a posture (parallel, not merged) but "
-            "proves nothing about any line."
-        ),
+        caption="The opening cover shows the named public cohort channels and the prefixes of its two state seals.",
+        alt="Ten separately labeled instrument channels above the genesis and appended seal prefixes.",
+        source="approved v0.6.0 public cohort, replayed against co_registration.json",
+        interpretive_claim="The cover depicts transport of distinct worked subjects in one register.",
         epistemic_boundary=(
-            "The four lines are a schematic metaphor, not a measurement "
-            "of any instrument's trend, quality, or behavior."
+            "Synthetic envelope transport only. The atlas preserves distinct subjects "
+            "and leaves native status opaque."
+        ),
+    ),
+    PlateSpec(
+        label="fig:wr-cohort",
+        filename="wr_cohort.svg",
+        build=cohort_plate,
+        caption="Ten released native envelopes preserve their distinct worked subjects and native review dates in manifest order.",
+        alt="A table of the ten native instrument names, their exact subject labels, and their review dates.",
+        source="approved v0.6.0 public cohort, replayed against co_registration.json",
+        interpretive_claim="Through by-value intake, the register preserves each record's subject and review date.",
+        epistemic_boundary=(
+            "Synthetic envelope transport only. The atlas preserves distinct subjects "
+            "and leaves native status opaque."
+        ),
+    ),
+    PlateSpec(
+        label="fig:wr-relation",
+        filename="wr_relation.svg",
+        build=relation_plate,
+        caption="A native envelope carries its report pointer by value. The registrar records incomparability and the open return separately for the stated use.",
+        alt="Parallel panels show an example native report pointer, CANNOT_COMPARE, RETURN_DUE, and the transport scope.",
+        source="approved v0.6.0 public cohort, replayed against co_registration.json",
+        interpretive_claim="The two relations are authored records linked to the envelopes in the approved cohort.",
+        epistemic_boundary=(
+            "Synthetic envelope transport only. The atlas preserves distinct subjects "
+            "and leaves native status opaque."
+        ),
+    ),
+    PlateSpec(
+        label="fig:wr-seals",
+        filename="wr_seals.svg",
+        build=seals_plate,
+        caption="The appended state points to genesis, names the separately recorded release tip, and holds the posture at zero for envelope transport.",
+        alt="The appended state points back to genesis. The complete public tip accompanies both hold reasons and posture zero for the stated use.",
+        source="approved v0.6.0 public cohort, replayed against co_registration.json",
+        interpretive_claim="The release anchor and projection reference identify the actual second state in the replayed cohort.",
+        epistemic_boundary=(
+            "Synthetic envelope transport only. The atlas preserves distinct subjects "
+            "and leaves native status opaque."
         ),
     ),
     PlateSpec(
@@ -1033,8 +824,9 @@ def build_figures(output_dir: Path = OUTPUT_DIR) -> list[Path]:
     written: list[Path] = []
     entries: list[dict] = []
     for plate in PLATES:
-        svg_path = output_dir / plate.filename.replace(".png", ".svg")
-        png_path = output_dir / plate.filename
+        primary = output_dir / plate.filename
+        svg_path = primary.with_suffix(".svg")
+        png_path = primary.with_suffix(".png")
         svg_path.write_text(plate.build(), encoding="utf-8")
         _rasterize(svg_path, png_path, plate.label)
         written.extend([svg_path, png_path])
@@ -1048,7 +840,11 @@ def build_figures(output_dir: Path = OUTPUT_DIR) -> list[Path]:
                 "interpretive_claim": plate.interpretive_claim,
                 "epistemic_boundary": plate.epistemic_boundary,
                 "generated_by": "scripts/build_figures.py",
-                "format": "PNG rasterized from deterministic SVG",
+                "format": (
+                    "Deterministic SVG"
+                    if primary.suffix == ".svg"
+                    else "PNG rasterized from deterministic SVG"
+                ),
                 "svg_digest": artifact_digest(svg_path),
                 "png_digest": artifact_digest(png_path),
             }

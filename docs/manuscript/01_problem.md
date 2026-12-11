@@ -1,7 +1,5 @@
 # The Problem {#sec:problem}
 
-![The Witness Register cover plate: four vertical ledger columns with distinct grayscale hatch textures run in parallel without converging; a horizontal register band carries the title across all four; four seal circles mark the instruments below, and the witness mark sits above and alone. The cover uses only the register's grayscale palette — no color that would affiliate it with any one instrument.](../../output/figures/wr_cover.png){#fig:wr-cover width=100%}
-
 Independent instruments — the line works — each answer their own
 substantive question about a subject in their own vocabulary, and each ends
 in a status. A reader holding their reports faces a temptation with a
