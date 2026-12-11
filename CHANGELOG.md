@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.1 — 2026-12-10
+## 0.6.1 — 2026-12-11
 
 - Open the standalone manuscript with a vector cover and three atlas pages
   grounded in the approved 0.6.0 transport cohort.
