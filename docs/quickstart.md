@@ -48,18 +48,25 @@ distribution in isolation.
 ## Render the manuscript
 
 Install `rsvg-convert`, Pandoc with matching pandoc-crossref, XeLaTeX, and the
-[template's required TeX packages](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/usage/output-formats.md).
+[template's required TeX packages](https://github.com/docxology/template/blob/9a258000e7d762e77f554fe416d1aa21f269d7ee/docs/usage/output-formats.md).
 The template workflow below uses Pandoc 3.14 and the pandoc-crossref 0.3.26b
 release built for it.
 
-From an isolated Witness Register worktree, set `TEMPLATE` to the paired
-Template checkout with `paper.frontmatter` and native SVG support in combined
-PDFs. The opening graphics replay the released cohort and use the registered
+From an isolated Witness Register worktree, use the
+[qualified Template revision](https://github.com/docxology/template/commit/9a258000e7d762e77f554fe416d1aa21f269d7ee).
+The opening graphics replay the released cohort and use the registered
 SVG sources for the cover and three pages before Contents.
 
 ```bash
 project_root="$(pwd -P)"
-: "${TEMPLATE:?Set TEMPLATE to the paired vector-capable checkout}"
+TEMPLATE_REV="9a258000e7d762e77f554fe416d1aa21f269d7ee"
+if [ -z "${TEMPLATE:-}" ]; then
+  TEMPLATE="$(mktemp -d)/template"
+  git clone https://github.com/docxology/template.git "$TEMPLATE"
+  git -C "$TEMPLATE" switch --detach "$TEMPLATE_REV"
+fi
+test "$(git -C "$TEMPLATE" rev-parse HEAD)" = "$TEMPLATE_REV"
+git -C "$TEMPLATE" submodule update --init -- infrastructure/steganography/kmyth
 uv sync --locked --python 3.14 --all-groups
 uv run --no-sync --python 3.14 python scripts/build_figures.py
 
