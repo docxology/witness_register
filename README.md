@@ -164,7 +164,8 @@ The [0.6.0 transport cohort](data/envelopes/releases/v0.6.0-public-instrument-re
 holds ten exact native envelopes from public producer snapshots. Its
 two-state registration preserves the distinct subjects and holds posture at
 `0`. The [release evidence](docs/releases/v0.6.0.md) records source identities,
-the registrar decision, and the sealed tip.
+the registrar decision, and the sealed tip. The [0.6.1 manuscript atlas](docs/releases/v0.6.1.md)
+opens with figures derived from that same approved record.
 The [0.4.0 packet](docs/releases/v0.4.0.md) retains its earlier custody and
 Violet's original approved synthetic envelope. Older eight-member editions
 keep their exact bytes, subjects, dates, and independent membership.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.1 — 2026-12-11
+
+- Open the standalone manuscript with a vector cover and three atlas pages
+  grounded in the approved 0.6.0 transport cohort.
+- Show each native subject and review date, the authored relation and return
+  records, and the replayed two-state chain with its externally recorded tip.
+- Verify the published co-registration and release evidence before drawing
+  the atlas. The revised presentation uses the original transport decision.
+
 ## 0.6.0 — 2026-12-10
 
 - Add a separate ten-envelope transport cohort from exact public producer

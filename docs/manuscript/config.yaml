@@ -1,11 +1,16 @@
 paper:
   title: "The Witness Register: Co-Registration Without Aggregation"
   subtitle: "A shared register for line report envelopes that never ranks, merges, or overrides the instruments it holds"
-  version: "0.6.0"
-  date: "2026-12-10"
+  version: "0.6.1"
+  date: "2026-12-11"
   description: "A shared register beside the line set: append-only co-registration of report envelopes, typed cross-line relations, and a bounded posture that never erases the state."
   cover:
-    image: "../../output/figures/wr_cover.png"
+    image: "../../output/figures/wr_cover.svg"
+    alt: "Ten named public instrument channels arranged separately above the genesis and appended state seal prefixes."
+  frontmatter:
+    - "00a_cohort.md"
+    - "00b_relation.md"
+    - "00c_seals.md"
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -16,7 +21,7 @@ authors:
 publication:
   doi: ""
   prior_version_doi: "10.5281/zenodo.24069488"
-  doi_status: "Cite source edition 0.6.0 by repository and exact revision. Prior DOIs identify earlier archives."
+  doi_status: "Cite source edition 0.6.1 by repository and exact revision. Prior DOIs identify earlier archives."
   github_repository: "docxology/witness_register"
   repository_url: "https://github.com/docxology/witness_register"
 

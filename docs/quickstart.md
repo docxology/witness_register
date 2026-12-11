@@ -47,37 +47,43 @@ distribution in isolation.
 
 ## Render the manuscript
 
-Install Pandoc with matching pandoc-crossref, XeLaTeX, and the
-[template's required TeX packages](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/usage/output-formats.md).
+Install `rsvg-convert`, Pandoc with matching pandoc-crossref, XeLaTeX, and the
+[template's required TeX packages](https://github.com/docxology/template/blob/9a258000e7d762e77f554fe416d1aa21f269d7ee/docs/usage/output-formats.md).
 The template workflow below uses Pandoc 3.14 and the pandoc-crossref 0.3.26b
 release built for it.
 
-From a clean Witness Register checkout, prepare the pinned template engine
-and a fresh project copy with its own Git index.
+From an isolated Witness Register worktree, use the
+[qualified Template revision](https://github.com/docxology/template/commit/9a258000e7d762e77f554fe416d1aa21f269d7ee).
+The opening graphics replay the released cohort and use the registered
+SVG sources for the cover and three pages before Contents.
 
 ```bash
-project_root="$(pwd -P)"
-verification_dir="$(mktemp -d)"
-renderer="$verification_dir/template"
-git clone https://github.com/docxology/template.git "$renderer"
-git -C "$renderer" checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
-mkdir -p "$renderer/projects/working"
-project_copy="$renderer/projects/working/witness_register"
-git clone --no-hardlinks "$project_root" "$project_copy"
-git -C "$project_copy" checkout --detach "$(git -C "$project_root" rev-parse HEAD)"
+(
+  set -e
+  project_root="$(pwd -P)"
+  TEMPLATE_REV="9a258000e7d762e77f554fe416d1aa21f269d7ee"
+  if [ -z "${TEMPLATE:-}" ]; then
+    TEMPLATE="$(mktemp -d)/template"
+    git clone https://github.com/docxology/template.git "$TEMPLATE"
+    git -C "$TEMPLATE" switch --detach "$TEMPLATE_REV"
+  fi
+  test "$(git -C "$TEMPLATE" rev-parse HEAD)" = "$TEMPLATE_REV"
+  git -C "$TEMPLATE" submodule update --init -- infrastructure/steganography/kmyth
+  uv sync --locked --python 3.14 --all-groups
+  uv run --no-sync --python 3.14 python scripts/build_figures.py
 
-cd "$project_copy"
-uv sync --locked --python 3.14 --all-groups
-uv run --no-sync --python 3.14 python scripts/build_figures.py
-cd "$renderer"
-uv sync --locked --no-dev
-uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/witness_register
-uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/witness_register
+  cd "$TEMPLATE"
+  uv sync --locked --no-dev --python 3.14
+  mkdir -p projects/working
+  ln -s "$project_root" projects/working/witness_register
+  uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/witness_register --skip-manuscript-hydration
+  uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/witness_register
+)
 ```
 
 The renderer uses [the authored manuscript](manuscript/README.md) and the
-project copy's generated figures. Open `output/pdf/witness_register_combined.pdf`
-and `output/web/index.html` in `"$project_copy"`. Check the ordered sections,
+worktree's generated figures. Open `output/pdf/witness_register_combined.pdf`
+and `output/web/index.html` in `"$project_root"`. Check the ordered sections,
 citations, and figure plates against the manuscript index. Stage 04 writes
 the validation report and rendered-provenance receipt under `output/reports/`.
 Local rendering and validation leave the historical release packets intact.
