@@ -42,3 +42,15 @@ metadata:
   license: "CC-BY-4.0 (prose); MIT (code)"
   status: "living document — versioned and revisable"
   geometry: "left=0.33in,right=0.33in,top=0.55in,bottom=0.55in"
+
+files:
+  - 00_abstract.md
+  - 00a_cohort.md
+  - 00b_relation.md
+  - 00c_seals.md
+  - 01_problem.md
+  - 02_design.md
+  - 03_examples.md
+  - 03_limits.md
+  - 04_conclusion.md
+  - 99_references.md
