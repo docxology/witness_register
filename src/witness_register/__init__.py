@@ -34,6 +34,8 @@ anchor elsewhere; nothing inside the chain can notice a discarded tip.
 
 from __future__ import annotations
 
+__version__ = "0.6.1"
+
 from .battery import CASE_IDS, BatteryError, CaseCheck, run_battery
 from .envelopes import (
     ENVELOPE_SCHEMA,
@@ -111,7 +113,6 @@ from .state import (
     update_state,
     verify_chain,
 )
-from .version import __version__
 
 __all__ = [
     "ANCHOR_STATEMENT_SCHEMA",
