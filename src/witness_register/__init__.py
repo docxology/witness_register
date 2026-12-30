@@ -34,7 +34,7 @@ anchor elsewhere; nothing inside the chain can notice a discarded tip.
 
 from __future__ import annotations
 
-__version__ = "0.6.1"
+__version__ = "2026.12.30"
 
 from .battery import CASE_IDS, BatteryError, CaseCheck, run_battery
 from .envelopes import (

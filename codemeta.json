@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "witness_register",
   "description": "The Witness Register: an append-only shared register that co-registers line report envelopes, typed cross-line relations, and a bounded posture without ever ranking, merging, or overriding the instruments it holds.",
-  "version": "0.6.1",
+  "version": "2026.12.30",
   "license": [
     "https://spdx.org/licenses/MIT",
     "https://spdx.org/licenses/CC-BY-4.0"
@@ -17,5 +17,5 @@
     }
   ],
   "dateCreated": "2026-12-26",
-  "dateModified": "2026-12-26"
+  "dateModified": "2026-12-30"
 }
