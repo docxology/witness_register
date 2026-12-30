@@ -43,9 +43,12 @@ def test_version_matches_manuscript_config() -> None:
     assert match.group(1) == witness_register.__version__
 
 
-def test_version_has_a_changelog_window() -> None:
+def test_development_version_has_one_planned_changelog_entry() -> None:
     text = (PROJECT_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert f"## {witness_register.__version__}" in text
+    headings = [line for line in text.splitlines() if line.startswith("## ")]
+    planned = f"## [{witness_register.__version__}] (planned)"
+    assert headings[:2] == ["## Unreleased", planned]
+    assert sum(witness_register.__version__ in line for line in headings) == 1
 
 
 def test_the_envelope_schema_is_the_published_literal() -> None:

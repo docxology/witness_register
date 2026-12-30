@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 2026.12.30 — 2026-12-30
+## [2026.12.30] (planned)
 
 - Adopt calendar versions for development snapshots. This source update is
   unreleased. The 0.6.1 tag, archive references, transport cohort and
