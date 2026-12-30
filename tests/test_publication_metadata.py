@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 
 from witness_register import __version__
+from witness_register.version import __version__ as figure_version
 
 ROOT = Path(__file__).resolve().parents[1]
 CITATION = ROOT / "CITATION.cff"
@@ -60,8 +61,11 @@ def _cff_field(name: str) -> str:
     raise AssertionError(f"{name} not found in CITATION.cff")
 
 
-def test_the_four_version_statements_agree() -> None:
-    """Package, manuscript, CITATION.cff, and .zenodo.json state one version."""
+def test_current_source_versions_agree() -> None:
+    """The package, figure generator and current source metadata share a version."""
+
+    codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+    assert codemeta["version"] == figure_version == __version__
 
     zenodo = json.loads(ZENODO.read_text(encoding="utf-8"))
     assert _cff_field("version") == __version__

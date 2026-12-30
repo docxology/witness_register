@@ -1,5 +1,11 @@
 # Publication and citation
 
+Development version **2026.12.30** is unreleased. Cite a development snapshot
+by repository and exact revision. The [0.6.1 tag](https://github.com/docxology/witness_register/tree/v0.6.1)
+and earlier archive identifiers continue to describe their original editions.
+
+## Tagged source edition
+
 Source edition **0.6.1** accompanies the manuscript dated December 10, 2026.
 Cite the software by repository, version, and exact source revision. Its
 release, native qualification, render, and any deposit have separate evidence.
