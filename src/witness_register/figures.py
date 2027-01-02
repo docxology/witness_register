@@ -40,6 +40,7 @@ import subprocess
 from textwrap import wrap
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from collections.abc import Callable
 
 from .atlas import cohort_plate, cover_plate, relation_plate, seals_plate
@@ -821,6 +822,12 @@ def build_figures(output_dir: Path = OUTPUT_DIR) -> list[Path]:
     """Write every plate and the figure registry; return the written paths."""
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".figure-build-", dir=output_dir) as directory:
+        staged = _build_figure_bundle(Path(directory))
+        return [path.replace(output_dir / path.name) for path in staged]
+
+
+def _build_figure_bundle(output_dir: Path) -> list[Path]:
     written: list[Path] = []
     entries: list[dict] = []
     for plate in PLATES:
