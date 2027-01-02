@@ -45,6 +45,8 @@ From a clone of this repository and nothing else:
 - Intake any envelope that follows the published
   `line.report-envelope/1.0` shape — from a line repository, from a file,
   or hand-built — because the contract is a data shape, not a dependency.
+  Intake reports unknown fields and can replay stored records bearing the
+  register's recognized envelope record schema.
 
 The standalone consumer test builds the current wheel and source distribution,
 installs each into a separate non-editable virtual environment, and starts its

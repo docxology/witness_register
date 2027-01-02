@@ -6,9 +6,15 @@ from collections import Counter
 from dataclasses import dataclass, fields
 from typing import TYPE_CHECKING
 
-from .decisions import DecisionKind, TargetKind
-from .envelopes import HEX_DIGEST_RE, valid_calendar_date, intake_envelope
-from .relations import RelationType
+from .decisions import DecisionEvent, DecisionKind, TargetKind
+from .envelopes import (
+    EnvelopeRecord,
+    HEX_DIGEST_RE,
+    valid_calendar_date,
+    intake_envelope,
+)
+from .held import UnclassifiedHeld
+from .relations import RelationRecord, RelationType
 from .returns import ReturnContractRecord
 from .serialization import (
     canonical_state_payload,
@@ -44,15 +50,21 @@ class InvalidStateError(ValueError):
 def _record_domain_errors(
     records,
     kind: str,
+    record_type: type,
     tuple_fields: frozenset[str],
     *,
     opaque_fields: frozenset[str] = frozenset(),
 ) -> tuple[str, ...]:
     """Admit record fields before identity, truthiness, reference, or hash work."""
 
+    if not isinstance(records, tuple):
+        return (f"{kind} records must be a tuple",)
     errors: list[str] = []
     for index, record in enumerate(records):
-        for term in fields(record):
+        if not isinstance(record, record_type):
+            errors.append(f"{kind} at index {index} must be a {record_type.__name__}")
+            continue
+        for term in fields(record_type):
             if term.name in opaque_fields:
                 continue
             value = getattr(record, term.name)
@@ -78,6 +90,7 @@ def check_relation_domains(state: WitnessState) -> tuple[str, ...]:
     return _record_domain_errors(
         state.relations,
         "relation",
+        RelationRecord,
         frozenset(
             (
                 "source_report_refs",
@@ -90,13 +103,16 @@ def check_relation_domains(state: WitnessState) -> tuple[str, ...]:
 
 
 def _return_domain_errors(returns) -> tuple[str, ...]:
-    return _record_domain_errors(returns, "contract", frozenset(("alternatives_live",)))
+    return _record_domain_errors(
+        returns, "contract", ReturnContractRecord, frozenset(("alternatives_live",))
+    )
 
 
 def _envelope_domain_errors(envelopes) -> tuple[str, ...]:
     return _record_domain_errors(
         envelopes,
         "envelope",
+        EnvelopeRecord,
         frozenset(("source_snapshot_refs", "scope_and_nonclaims")),
         opaque_fields=frozenset(("native_status",)),
     )
@@ -104,7 +120,7 @@ def _envelope_domain_errors(envelopes) -> tuple[str, ...]:
 
 def _holding_domain_errors(holdings) -> tuple[str, ...]:
     return _record_domain_errors(
-        holdings, "holding", frozenset(("candidate_relations",))
+        holdings, "holding", UnclassifiedHeld, frozenset(("candidate_relations",))
     )
 
 
@@ -114,6 +130,16 @@ def _domain_errors(state: WitnessState) -> tuple[str, ...]:
         + _return_domain_errors(state.returns)
         + _envelope_domain_errors(state.envelopes)
         + _holding_domain_errors(state.unclassified)
+    )
+
+
+def _decision_domain_errors(decisions) -> tuple[str, ...]:
+    if not isinstance(decisions, tuple):
+        return ("decision records must be a tuple",)
+    return tuple(
+        f"decision at index {index} must be a DecisionEvent"
+        for index, event in enumerate(decisions)
+        if not isinstance(event, DecisionEvent)
     )
 
 
@@ -374,9 +400,20 @@ def validate_state(state: WitnessState) -> tuple[StructuralIssue, ...]:
         ("RETURN_DOMAIN", _return_domain_errors(state.returns)),
         ("ENVELOPE_DOMAIN", _envelope_domain_errors(state.envelopes)),
         ("HOLDING_DOMAIN", _holding_domain_errors(state.unclassified)),
+        ("DECISION_DOMAIN", _decision_domain_errors(state.decisions)),
     ):
         issues.extend(
             StructuralIssue(code, state.state_digest, message) for message in messages
+        )
+    if not isinstance(state.history_refs, tuple) or any(
+        type(ref) is not str for ref in state.history_refs
+    ):
+        issues.append(
+            StructuralIssue(
+                "HISTORY_DOMAIN",
+                state.state_digest,
+                "history_refs must be a tuple of strings",
+            )
         )
     if issues:
         return tuple(issues)

@@ -173,6 +173,8 @@ def intake_envelope(
     ``line.report-envelope/1.0`` shape.
     """
 
+    from .serialization import ENVELOPE_RECORD_SCHEMA, canonical_envelope
+
     issues: list[IntakeIssue] = []
     if not isinstance(payload, dict):
         return None, (
@@ -181,6 +183,34 @@ def intake_envelope(
                 f"envelope payload must be a dict, got {type(payload).__name__}",
                 "",
             ),
+        )
+    extra_fields = sorted(
+        key
+        for key in payload
+        if isinstance(key, str)
+        and key not in REQUIRED_FIELDS
+        and key != "record_schema"
+    )
+    for field in extra_fields:
+        issues.append(
+            IntakeIssue(IssueCode.MALFORMED_FIELD, "unsupported envelope field", field)
+        )
+    if any(not isinstance(key, str) for key in payload):
+        issues.append(
+            IntakeIssue(
+                IssueCode.MALFORMED_FIELD, "envelope fields must have text keys", ""
+            )
+        )
+    if "record_schema" in payload and (
+        type(payload["record_schema"]) is not str
+        or payload["record_schema"] != ENVELOPE_RECORD_SCHEMA
+    ):
+        issues.append(
+            IntakeIssue(
+                IssueCode.WRONG_SCHEMA,
+                "unsupported stored envelope schema",
+                "record_schema",
+            )
         )
     for field in REQUIRED_FIELDS:
         if field not in payload:
@@ -278,8 +308,6 @@ def intake_envelope(
         source_snapshot_refs=tuple(payload["source_snapshot_refs"]),
         scope_and_nonclaims=tuple(payload["scope_and_nonclaims"]),
     )
-    from .serialization import canonical_envelope
-
     aggregate_issues = json_domain_issues(
         canonical_envelope(record), max_characters=MAX_JSON_CHARACTERS - 1024
     )

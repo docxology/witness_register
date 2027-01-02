@@ -295,15 +295,20 @@ def verify_chain(states: Sequence[WitnessState]) -> tuple[str, ...]:
     """
 
     violations: list[str] = []
+    malformed: set[int] = set()
     for position, state in enumerate(states):
-        violations.extend(
-            f"state {position}: {issue.message}" for issue in validate_state(state)
-        )
+        issues = validate_state(state)
+        violations.extend(f"state {position}: {issue.message}" for issue in issues)
+        if any(issue.code.endswith("_DOMAIN") for issue in issues):
+            malformed.add(position)
+            continue
         if position == 0:
             if state.history_refs or state.decisions:
                 violations.append("state 0: genesis cannot carry ancestry or decisions")
             if state.prior_ref != "":
                 violations.append("state 0: genesis must carry an empty prior_ref")
+            continue
+        if position - 1 in malformed:
             continue
         previous = states[position - 1]
         if (

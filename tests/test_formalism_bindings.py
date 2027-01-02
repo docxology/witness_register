@@ -241,3 +241,60 @@ def test_derived_numeric_claims_reject_a_planted_wrong_value() -> None:
     # wrong derivation (here, a simulated 63-char digest) is what it rejects.
     planted = "a" * 63
     assert planted != "a" * len(hashlib.sha256(b"x").hexdigest())
+
+
+def test_citation_rows_preserve_every_formalism_kind(tmp_path):
+    from witness_register.formalism_ledger import citation_rows
+
+    kinds = {
+        "def": "definition",
+        "prop": "proposition",
+        "thm": "theorem",
+        "lem": "lemma",
+        "cor": "corollary",
+        "rem": "remark",
+        "ax": "axiom",
+        "clm": "claim",
+        "ex": "example",
+    }
+    (tmp_path / "01_formalism.md").write_text(
+        "\n".join(f"::: {{#{prefix}:probe}}" for prefix in kinds), encoding="utf-8"
+    )
+    assert [(row["value"], row["source"]) for row in citation_rows(tmp_path)] == [
+        (
+            f"{prefix}:probe",
+            f"docs/manuscript/01_formalism.md: {kind} block declared with this label",
+        )
+        for prefix, kind in kinds.items()
+    ]
+
+
+def test_chain_reports_malformed_records_at_either_end():
+    first = genesis_state("s", "2027-01-01")
+    second = update_state(first, "2027-01-02")
+    for position, state in enumerate((first, second)):
+        chain = [first, second]
+        chain[position] = dataclasses.replace(state, relations=(object(),))
+        assert verify_chain(chain) == (
+            f"state {position}: relation at index 0 must be a RelationRecord",
+        )
+
+
+def test_intake_reports_unexpected_envelope_field():
+    from witness_register import canonical_envelope
+
+    payload = canonical_envelope(_valid_envelope())
+    payload["unrecognized_constraint"] = "preserve this or report a refusal"
+    record, issues = intake_envelope(payload)
+    assert record is None
+    assert [issue.field for issue in issues] == ["unrecognized_constraint"]
+
+
+def test_intake_reports_an_unrecognized_stored_record_schema():
+    from witness_register import canonical_envelope
+
+    payload = canonical_envelope(_valid_envelope())
+    payload["record_schema"] = "unknown/1.0"
+    record, issues = intake_envelope(payload)
+    assert record is None
+    assert [issue.field for issue in issues] == ["record_schema"]

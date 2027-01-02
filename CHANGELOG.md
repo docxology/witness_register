@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Reject undeclared envelope fields and report malformed record types during
+  chain verification.
+- Preserve formalism block kinds in evidence provenance and pin the development
+  interpreter to Python 3.15.2.
+
 ## [2026.12.30] (planned)
 
 - Adopt calendar versions for development snapshots. This source update is

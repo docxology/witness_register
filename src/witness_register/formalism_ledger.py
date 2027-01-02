@@ -28,14 +28,27 @@ _LAB = re.compile(
 )
 
 
-def citation_rows() -> list[dict[str, str]]:
+_BLOCK_KINDS = {
+    "def": "definition",
+    "prop": "proposition",
+    "thm": "theorem",
+    "lem": "lemma",
+    "cor": "corollary",
+    "rem": "remark",
+    "ax": "axiom",
+    "clm": "claim",
+    "ex": "example",
+}
+
+
+def citation_rows(manuscript: Path = MS) -> list[dict[str, str]]:
     """Every formalism-block label declared in the manuscript, in text order."""
 
     rows: list[dict[str, str]] = []
-    for f in sorted(MS.glob("*.md")):
+    for f in sorted(manuscript.glob("*.md")):
         for label in _LAB.findall(f.read_text(encoding="utf-8")):
             cid = label.replace(":", "_").replace("-", "_")
-            kind_word = "definition" if label.startswith("def:") else "proposition"
+            kind_word = _BLOCK_KINDS[label.split(":", 1)[0]]
             rows.append(
                 {
                     "claim_id": cid,
