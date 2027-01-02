@@ -210,6 +210,26 @@ def test_build_writes_every_artifact_and_an_accurate_registry(tmp_path) -> None:
             )
 
 
+def test_failed_rasterization_preserves_previous_outputs(tmp_path, monkeypatch) -> None:
+    output = tmp_path / "figures"
+    output.mkdir()
+    first = Path(PLATES[0].filename)
+    previous = {
+        first.with_suffix(".svg").name: b"previous SVG",
+        first.with_suffix(".png").name: b"previous PNG",
+        "figure_registry.json": b"previous registry",
+        "unrelated.txt": b"keep this file",
+    }
+    for filename, content in previous.items():
+        (output / filename).write_bytes(content)
+    monkeypatch.setenv("WITNESS_REGISTER_RSVG_CONVERT", str(tmp_path / "missing-rsvg"))
+
+    with pytest.raises(RuntimeError, match="could not render"):
+        build_figures(output)
+
+    assert {path.name: path.read_bytes() for path in output.iterdir()} == previous
+
+
 @pytest.mark.skipif(not RSVG_AVAILABLE, reason="rsvg-convert not on PATH")
 def test_two_builds_are_byte_identical(tmp_path) -> None:
     first_dir = tmp_path / "one"
